@@ -484,3 +484,8 @@ Read this first. Updated <date>.
 - *"Write the Play Data safety answers from what the code actually does, and show me where each answer comes from."*
 - *"Write the privacy policy from facts in the code. No promises the code doesn't keep."*
 - *"Before you end, update HANDOFF.md and tell me what you didn't check."*
+
+---
+
+The App Playbook by Inigo Papu Vinodhan (https://inigo.co.in/playbook/) is licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). Share and adapt it freely, with credit and a link back.
