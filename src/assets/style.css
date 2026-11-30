@@ -839,6 +839,8 @@ html.reveal-on .in.in { opacity: 1; translate: none; }
   background: var(--brand-bg); color: var(--brand-ink); border-radius: calc(var(--radius) * 1.5);
 }
 .heart-intro { display: grid; justify-items: start; gap: .25rem; }
+/* The App Playbook band (home and Resources): the pitch gets the wider column */
+.pb-band { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 .heart-logo { width: 4.5rem; height: 4.5rem; margin-bottom: 1rem; transition: transform .5s var(--ease); }
 .heart-band:hover .heart-logo { transform: scale(1.06) rotate(-4deg); }
 .heart-intro .kicker { color: var(--brand-muted); margin-bottom: .5rem; }
