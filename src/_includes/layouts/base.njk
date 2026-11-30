@@ -17,7 +17,7 @@
   <meta property="og:description" content="{{ pageDescription | text | safe }}">
   <meta property="og:type" content="{{ 'article' if layout == 'layouts/entry.njk' else 'website' }}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-  {% set card = page | ogCard(layout, image or site.photo) %}
+  {% set card = page | ogCard(layout, image or site.photo, ogOwn) %}
   <meta property="og:image" content="{{ site.url }}{{ card.url }}">
   {% if card.width %}<meta property="og:image:width" content="{{ card.width }}">
   <meta property="og:image:height" content="{{ card.height }}">
@@ -95,6 +95,7 @@
           <li><a href="/articles/">Articles</a></li>
           <li><a href="/resources/">Resources</a></li>
           <li><a href="/press/">In the news</a></li>
+          <li><a href="/playbook/">The App Playbook</a></li>
         </ul>
       </div>
       {% set brandLinks = site.seyalyst.socials | filled %}

@@ -67,11 +67,13 @@ These are made from the pages and data on every build; there is nothing to edit 
 
 ## Share cards
 
-When a link to the site is shared on WhatsApp, LinkedIn, X or Facebook, it shows a 1200 × 630 card from `src/assets/og/`: one per article, note and blog post (its title, section and diagram or photo), and `default.jpg` (name, role and photo) for every other page. A page without its own card uses the default one. After adding or retitling an entry, remake them:
+When a link to the site is shared on WhatsApp, LinkedIn, X or Facebook, it shows a 1200 × 630 card from `src/assets/og/`: one per article, note and blog post (its title, section and diagram or photo), and `default.jpg` (name, role and photo) for every other page. A page without its own card uses the default one. A page that is not an entry can have its own card too: list it in `pageCards` in the script and put `ogOwn: true` in its front matter (the playbook page does). After adding or retitling an entry, remake them:
 
 ```
 node scripts/og-images.mjs <path to sharp>
 ```
+
+Add `--only=slug,slug` to remake only those cards, for example `--only=playbook`.
 
 The script draws each card as a small web page and photographs it with Chrome or Edge, so it needs an internet connection for the fonts. It also needs [sharp](https://sharp.pixelplumbing.com/), which the site itself does not use: pass the folder of any copy (for example `../some-project/node_modules/sharp`), or run `npm i --no-save sharp` once and leave the path out.
 

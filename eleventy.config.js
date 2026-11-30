@@ -6,6 +6,7 @@ const slugify = (s) => String(s).replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").toLower
   .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "section";
 
 // The share card for a page (made by scripts/og-images.mjs): an entry's own, else the default one.
+// A page that is not an entry uses its own card only when its front matter says `ogOwn: true`.
 const ogCardFor = (page, isEntry) => {
   const own = `/assets/og/${page.fileSlug}.jpg`;
   if (isEntry && existsSync("src" + own)) return { url: own, width: 1200, height: 630, entry: true };
@@ -36,7 +37,7 @@ export default function (eleventyConfig) {
   });
   // Text for <title> and meta tags: escapes what HTML needs, but leaves apostrophes readable.
   eleventyConfig.addFilter("text", (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"));
-  eleventyConfig.addFilter("ogCard", (page, layout, fallback) => ogCardFor(page, layout === "layouts/entry.njk") || { url: fallback });
+  eleventyConfig.addFilter("ogCard", (page, layout, fallback, ownCard) => ogCardFor(page, layout === "layouts/entry.njk" || ownCard === true) || { url: fallback });
   // "On this page": the h2s of a rendered entry, as { id, text }.
   eleventyConfig.addFilter("toc", (html) => [...String(html || "").matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1], text: m[2].replace(/<[^>]+>/g, "") })));
   // Entries named in an entry's `related:` front matter (by URL), looked up in collections.all.

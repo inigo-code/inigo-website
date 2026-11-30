@@ -1,0 +1,446 @@
+{
+  "repo": "https://github.com/inigo-code/app-playbook",
+  "file": "https://github.com/inigo-code/app-playbook/blob/main/PLAYBOOK.md",
+  "raw": "https://raw.githubusercontent.com/inigo-code/app-playbook/main/PLAYBOOK.md",
+  "mirror": "https://inigo-code.github.io/app-playbook/",
+  "version": "1.0",
+  "updated": "2026-11-30",
+  "startPrompt": "Read PLAYBOOK.md fully, then take me through it from stage 1. Stop at every gate and wait for my answer.",
+  "howTo": [
+    {
+      "n": "1",
+      "title": "Save the file",
+      "text": "Put PLAYBOOK.md in an empty project folder on your computer."
+    },
+    {
+      "n": "2",
+      "title": "Hand it to your agent",
+      "text": "Claude Code, Codex, Cursor, Gemini CLI or any coding agent. Paste the line below."
+    },
+    {
+      "n": "3",
+      "title": "Decide at every gate",
+      "text": "The agent does the work and stops twelve times for your yes. You never need to write code."
+    }
+  ],
+  "accounts": [
+    {
+      "name": "GitHub",
+      "cost": "Free",
+      "need": "Needed",
+      "what": "Keeps your code and its history, hosts your app's site and the APK people download"
+    },
+    {
+      "name": "Expo",
+      "cost": "Free plan",
+      "need": "Needed",
+      "what": "Builds the app in the cloud and sends updates straight to phones"
+    },
+    {
+      "name": "Google Play Console",
+      "cost": "US$25 once",
+      "need": "For Play",
+      "what": "Your store page, testing and release. New personal accounts run a 12-tester, 14-day closed test first"
+    },
+    {
+      "name": "Supabase",
+      "cost": "Free plan",
+      "need": "If accounts",
+      "what": "Sign-in, a database and file storage, for apps that sync"
+    },
+    {
+      "name": "A domain",
+      "cost": "~US$10 a year",
+      "need": "Optional",
+      "what": "A short address. GitHub Pages works free without one"
+    }
+  ],
+  "tools": [
+    {
+      "name": "An AI coding agent",
+      "need": "Needed",
+      "what": "Writes and runs the code with you"
+    },
+    {
+      "name": "Node.js (LTS)",
+      "need": "Needed",
+      "what": "Runs Expo and the build tools"
+    },
+    {
+      "name": "Git",
+      "need": "Needed",
+      "what": "Saves every version of your work"
+    },
+    {
+      "name": "An Android phone and cable",
+      "need": "Needed",
+      "what": "The only true test of your app"
+    },
+    {
+      "name": "VS Code or another editor",
+      "need": "Helpful",
+      "what": "To read what the agent wrote"
+    },
+    {
+      "name": "GitHub CLI (gh)",
+      "need": "Helpful",
+      "what": "Lets the agent make repos and releases"
+    },
+    {
+      "name": "JDK 17 and the Android SDK",
+      "need": "Local builds",
+      "what": "Only to build on your own computer; cloud builds skip them"
+    },
+    {
+      "name": "Python",
+      "need": "Optional",
+      "what": "Small helper scripts"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Expo skills",
+      "repo": "expo/skills",
+      "what": "Code that follows current Expo practice: native UI, design system, animation"
+    },
+    {
+      "name": "React Native best practices",
+      "repo": "callstackincubator/agent-skills",
+      "what": "Speed and structure in React Native"
+    },
+    {
+      "name": "impeccable",
+      "repo": "pbakaus/impeccable",
+      "what": "Writes down who the app is for and its design system, then reviews screens"
+    },
+    {
+      "name": "Supabase agent skills",
+      "repo": "supabase/agent-skills",
+      "what": "Safe database rules, if your app uses Supabase"
+    },
+    {
+      "name": "Modern web guidance",
+      "repo": "GoogleChrome/modern-web-guidance",
+      "what": "Current practice for your app's website"
+    },
+    {
+      "name": "Humanizer",
+      "repo": "blader/humanizer",
+      "what": "Store and site text that sounds like you, not like an AI"
+    }
+  ],
+  "stages": [
+    {
+      "id": "idea",
+      "title": "Idea and brief",
+      "goal": "Know exactly what you're building and for whom, before any code.",
+      "points": [
+        "The agent asks twelve questions at once, each with a suggested answer, so you can reply “defaults are fine”.",
+        "The answers that change everything: who uses it, offline or online, accounts or none, who sees whose data, where people will get it.",
+        "It writes PRODUCT.md, and for a bigger app PLAN.md with a decisions table: every open question with a suggested answer."
+      ],
+      "gate": "You approve PRODUCT.md and the decisions table.",
+      "trap": "Coding from a one-line idea. Two pages of brief save days of rework."
+    },
+    {
+      "id": "identity",
+      "title": "Name, icon and logo",
+      "goal": "A name, a package name that never changes, and an icon people know at a glance.",
+      "points": [
+        "Pick the package name, like com.you.appname, now. It can't change after the first Play upload.",
+        "Ask for two or three icon directions side by side, at full size, 48 and 24 pixels, on light and dark.",
+        "An illustrated object that says what the app is beats letters and generic shapes. Your own sketch beats a drawing made from nothing.",
+        "The agent renders every size from one SVG with a script, including a white notification icon."
+      ],
+      "gate": "You approve the name, the package name and the icon at full and tiny size."
+    },
+    {
+      "id": "look",
+      "title": "Look and feel",
+      "goal": "A look that belongs to this app alone, written down so every screen follows it.",
+      "points": [
+        "Give the app its own world: a cinema for a film diary, paper and ink for a journal, the college calendar for a campus app.",
+        "The agent writes DESIGN.md: colours with rules, fonts, spacing, components, motion, do's and don'ts.",
+        "See two or three palettes and key screens on one page before anything is built.",
+        "Avoid the signs of AI-made design: purple gradients, glows, gradient text, emoji labels, see-through panels over text."
+      ],
+      "gate": "You approve the palette, type and key screens."
+    },
+    {
+      "id": "setup",
+      "title": "Project setup",
+      "goal": "An empty app that already follows every rule.",
+      "points": [
+        "Current Expo template with Expo Router and TypeScript, git, and a GitHub repo.",
+        ".gitignore covers keys from day one: credentials.json, *.jks, .env*.local, a private/ folder.",
+        "Two build profiles: preview makes an APK for testers, production makes the bundle for Play.",
+        "Type check, lint and tests from the start, a What's new entry, plain-words errors and a Report a problem button."
+      ],
+      "gate": "The empty app opens on your phone and the checks pass."
+    },
+    {
+      "id": "data",
+      "title": "Data and backend",
+      "goal": "The least backend the app needs, private by default.",
+      "points": [
+        "One phone only: a local database, no server, the simplest privacy policy.",
+        "Backup without a server: an export file the user keeps, locked with a passphrase.",
+        "Accounts and sync: Supabase, with row-level security on every table and the schema saved in the repo.",
+        "Accounts mean a Delete account button and a public page on deleting data. Play requires both."
+      ],
+      "gate": "The database is set up and its security rules are tested."
+    },
+    {
+      "id": "build",
+      "title": "Building it",
+      "goal": "The app, in milestones you can see.",
+      "points": [
+        "Milestone 0 is a skeleton you can tap through. Then features, in the plan's order.",
+        "After each one the agent runs the checks, looks at the screens, updates HANDOFF.md, commits, and says what it didn't check.",
+        "Ask for a demo mode with made-up data and a worst-case data set."
+      ],
+      "gate": "At every milestone, you try it and say go.",
+      "trap": "Ten features before you open the app once. Look early and often."
+    },
+    {
+      "id": "quality",
+      "title": "Quality check",
+      "goal": "Nothing embarrassing leaves your computer.",
+      "points": [
+        "Checks pass and expo-doctor is clean; packages match your Expo version.",
+        "Worst-case data on every screen: long names, empty lists, huge numbers, the biggest font.",
+        "Light and dark, contrast, 48 dp tap areas, screen reader labels, offline messages.",
+        "Only the permissions you meant are in the built app."
+      ],
+      "gate": "Every line of the checklist is ticked."
+    },
+    {
+      "id": "builds",
+      "title": "Builds and signing",
+      "goal": "A signed APK for testers and a signed bundle for Play, checked first.",
+      "points": [
+        "Cloud builds with EAS: one command for the APK, one for the bundle.",
+        "The first build creates your signing key. Keep a private backup: lose it and you can't update the app.",
+        "Raise versionCode for every build you release.",
+        "Check every file: the same signing key as before, the right version, the right update channel, no hardware required."
+      ],
+      "gate": "Both files pass every check."
+    },
+    {
+      "id": "site",
+      "title": "Website and privacy policy",
+      "goal": "A page people can find, and a privacy policy Play accepts.",
+      "points": [
+        "A small site on GitHub Pages: what it is, screenshots from demo data, a download button.",
+        "privacy.html written from facts in the code, and delete-account.html if there are accounts.",
+        "The download button points at releases/latest/download/app.apk, so it never needs editing.",
+        "A 1200 by 630 link preview image under 300 KB, so WhatsApp shows it."
+      ],
+      "gate": "You read the site and the privacy policy before they go live."
+    },
+    {
+      "id": "listing",
+      "title": "Store listing",
+      "goal": "Everything Play asks for, written down before you open Play Console.",
+      "points": [
+        "listing.md: name (30 characters), short description (80), full description (4000), release notes (500).",
+        "play-console.md: an answer for every form, from what the code really does, including Data safety.",
+        "graphics/: a 512 px icon, a 1024 by 500 feature graphic and phone screenshots, made by script from demo data."
+      ],
+      "gate": "You read the listing and the Data safety answers."
+    },
+    {
+      "id": "play",
+      "title": "Google Play Console",
+      "goal": "The app created, tested and live.",
+      "points": [
+        "Create the app, fill every form from your notes, upload the first bundle by hand to a closed test.",
+        "Invite at least 12 testers and keep them in for 14 days in a row. Start early and invite spares.",
+        "Apply for production when Play offers it.",
+        "Afterwards the agent can upload new versions for you through the Play Developer API with a service account."
+      ],
+      "gate": "Play approves production access."
+    },
+    {
+      "id": "release",
+      "title": "Release and after",
+      "goal": "The same version everywhere, then steady small updates.",
+      "points": [
+        "Release day in one go: push, a GitHub release with the fixed-name APK, the site, Play with release notes, HANDOFF.md.",
+        "JavaScript-only fixes go out as over-the-air updates, each with a new What's new.",
+        "Anything native needs a new build and a check on a real phone.",
+        "Listen through Report a problem emails and Play reviews. Fix, note, ship."
+      ],
+      "gate": "The same version is live everywhere, and HANDOFF.md says so."
+    }
+  ],
+  "rules": [
+    {
+      "title": "Never print a key",
+      "text": "Passwords, API keys and signing keys stay in environment variables or a private file git ignores."
+    },
+    {
+      "title": "Ask before it leaves the computer",
+      "text": "Pushing, publishing, uploading, creating accounts, sending notifications: the agent asks first."
+    },
+    {
+      "title": "No programmer text on screen",
+      "text": "“No connection. Check your internet and try again.” Never an error code."
+    },
+    {
+      "title": "Ask before removing anything",
+      "text": "A confirm step for every delete, and undo where you can."
+    },
+    {
+      "title": "Every update says what's new",
+      "text": "A few plain lines after each update, over-the-air ones too."
+    },
+    {
+      "title": "No hardware required",
+      "text": "Camera, GPS and portrait-only screens stay optional, or Play hides the app from some phones."
+    },
+    {
+      "title": "Readable for everyone",
+      "text": "Strong contrast, 48 dp tap areas, text that grows with the phone's font size."
+    },
+    {
+      "title": "Demo data for every picture",
+      "text": "Screenshots and store images never show real people's data."
+    },
+    {
+      "title": "Keep a HANDOFF.md",
+      "text": "What works, what's released, what's open. Any agent can pick up from it."
+    }
+  ],
+  "traps": [
+    {
+      "what": "People ended up with two separate apps",
+      "fix": "The package name changed after release. Decide it before the first upload."
+    },
+    {
+      "what": "An update didn't reach some phones",
+      "fix": "Builds have different runtimes. Send updates to every runtime still in use."
+    },
+    {
+      "what": "Keys sat in the project folder",
+      "fix": "Ignore key files from day one and delete downloaded keys after use."
+    },
+    {
+      "what": "A release broke the download button",
+      "fix": "The fixed-name APK was missing. Attach the APK under both names."
+    },
+    {
+      "what": "Play said the app “requires a portrait screen”",
+      "fix": "Locking orientation counts as required hardware. Mark it optional."
+    },
+    {
+      "what": "The free database went to sleep",
+      "fix": "Free projects pause after a week. Add a daily keep-alive ping."
+    },
+    {
+      "what": "The APK wouldn't download on some networks",
+      "fix": "GitHub's file server is blocked there. Mirror the APK on your own page."
+    },
+    {
+      "what": "The release build wouldn't open on the emulator",
+      "fix": "ARM-only builds need a phone, or an emulator build with x86_64."
+    },
+    {
+      "what": "The store text sounded like an AI",
+      "fix": "Ask for plain, specific sentences, then read it aloud before publishing."
+    },
+    {
+      "what": "An agent redid another session's work",
+      "fix": "Keep HANDOFF.md current, and start every session by reading it."
+    }
+  ],
+  "words": [
+    {
+      "term": "Expo, React Native",
+      "def": "The toolkit: write the app once in TypeScript, and it runs as a real Android app."
+    },
+    {
+      "term": "EAS",
+      "def": "Expo's cloud service that builds your app and sends updates."
+    },
+    {
+      "term": "APK",
+      "def": "An Android app file people can install directly."
+    },
+    {
+      "term": "AAB",
+      "def": "The app bundle you upload to Play; Play makes the APKs from it."
+    },
+    {
+      "term": "Package name",
+      "def": "Your app's permanent id, like com.you.appname."
+    },
+    {
+      "term": "versionCode",
+      "def": "A whole number that goes up with every build you release."
+    },
+    {
+      "term": "Signing key",
+      "def": "Proves an update comes from you. Lose it and you can't update the app."
+    },
+    {
+      "term": "OTA update",
+      "def": "New JavaScript reaches phones without a store release. Native changes still need a build."
+    },
+    {
+      "term": "Runtime",
+      "def": "Which builds can take an over-the-air update. A native change makes a new one."
+    },
+    {
+      "term": "Channel",
+      "def": "Where an update goes, like preview for testers and production for Play."
+    },
+    {
+      "term": "Closed test",
+      "def": "A Play track for invited testers, required before a new personal account goes public."
+    },
+    {
+      "term": "Data safety",
+      "def": "Play's form about the data your app collects. It must match your code and privacy policy."
+    },
+    {
+      "term": "RLS",
+      "def": "Row-level security: database rules so each person sees only their own data."
+    },
+    {
+      "term": "F-Droid",
+      "def": "An open app store. You can run your own repository on GitHub Pages."
+    },
+    {
+      "term": "R8 mapping file",
+      "def": "R8 shrinks the app; the mapping file turns Play's crash reports back into readable names."
+    }
+  ],
+  "templates": [
+    {
+      "title": "Intake questions",
+      "note": "The agent sends these at stage 1.",
+      "body": "1. In one sentence, what does the app do, and for whom?\n2. What should someone feel after a week of using it?\n3. Three apps it should beat, and one thing each does badly.\n4. Online or fully offline? Accounts, or none?\n5. Who can see whose data?\n6. Languages.\n7. Where will people get it: Google Play, a direct APK, F-Droid?\n8. Where does its content come from, and may you use it?\n9. Must-haves for version 1, and what can wait.\n10. Notifications? Home-screen widgets? Sharing images?\n11. Apps, sites or drawings you love the look of.\n12. Name ideas, and the package name com.<you>.<app> (permanent)."
+    },
+    {
+      "title": "Kickoff prompt",
+      "note": "Paste it once the brief and design are agreed.",
+      "body": "Read PLAYBOOK.md, PRODUCT.md, DESIGN.md and PLAN.md fully. Build the app one milestone at a time, starting at milestone 0. After each milestone: run the type check, lint and tests, look at the screens on a phone-sized preview, update HANDOFF.md, commit, and tell me in five lines what changed and what you did not check. Follow DESIGN.md exactly. Use demo data for every screenshot. Never print keys. Ask before pushing, publishing or creating any account."
+    },
+    {
+      "title": "HANDOFF.md",
+      "note": "Any agent can pick the project up from this.",
+      "body": "# <App>: handoff\n\nRead this first. Updated <date>.\n\n## Start here\n<One paragraph: what works, what's released, what's next.>\n\n## Live\n| What | Where | Version |\n| --- | --- | --- |\n| Google Play | production / closed test | <version> (versionCode <n>) |\n| APK | GitHub release v<version> | <app>.apk |\n| Backend | <project, migrations applied> | |\n\n## How to build, test and release\n<Commands and anything unusual.>\n\n## Open work\n- <dated item: what, why, what's left>\n\n## Decisions\n- <dated decision, who made it, why>"
+    },
+    {
+      "title": "Release checklist",
+      "note": "Copy it into your agent's task list on release day.",
+      "body": "[ ] Quality check passes\n[ ] Version and versionCode raised, What's new updated, committed\n[ ] APK and bundle built, signed with the release key, and checked\n[ ] Code pushed\n[ ] GitHub release with versioned and fixed-name APK; download link checked\n[ ] Website version text updated and published\n[ ] Bundle, mapping file and release notes uploaded to Play\n[ ] HANDOFF.md updated\n[ ] Downloaded keys deleted; build folders cleared"
+    },
+    {
+      "title": "Prompts that work",
+      "note": "Short asks that save hours.",
+      "body": "Show me three icon directions side by side at 1024, 48 and 24 pixels, on light and dark.\n\nFill every screen with worst-case data: very long names, empty lists, huge numbers, the biggest font. List what breaks and fix it.\n\nRead the built APK and tell me its signing certificate, versionCode, permissions and whether it requires any hardware.\n\nWrite the Play Data safety answers from what the code actually does, and show me where each answer comes from.\n\nBefore you end, update HANDOFF.md and tell me what you didn't check."
+    }
+  ]
+}

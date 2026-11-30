@@ -3,7 +3,7 @@
 // Each card is drawn as a small web page in the site's fonts and colours, photographed with headless Chrome or Edge,
 // then saved as a JPEG with sharp. Run it after adding or retitling an entry:
 //
-//   node scripts/og-images.mjs [path to sharp]
+//   node scripts/og-images.mjs [path to sharp] [--only=slug,slug]
 //
 // sharp is not a dependency of the site (the published build never needs it). Pass the folder of any copy of it,
 // for example a `node_modules/sharp` elsewhere on this computer, or install it once with `npm i --no-save sharp`.
@@ -17,7 +17,10 @@ import { tmpdir } from "node:os";
 import { join, extname, resolve, basename } from "node:path";
 
 const require = createRequire(import.meta.url);
-const sharp = process.argv[2] ? require(resolve(process.argv[2])) : (await import("sharp")).default;
+const args = process.argv.slice(2);
+const sharpPath = args.find((a) => !a.startsWith("--"));
+const only = (args.find((a) => a.startsWith("--only=")) || "").slice(7).split(",").filter(Boolean);
+const sharp = sharpPath ? require(resolve(sharpPath)) : (await import("sharp")).default;
 
 const src = resolve("src"), outDir = resolve("src/assets/og");
 const site = JSON.parse(readFileSync("src/_data/site.json", "utf8"));
@@ -38,6 +41,11 @@ for (const folder of ["articles", "resources", "blog"]) {
     cards.push({ slug: basename(f, ".md"), title: field(fm, "title"), label: course ? `${label} · ${course.title}` : label, figure: field(fm, "figure"), image: field(fm, "image") });
   }
 }
+
+// Pages that are not entries but get a card of their own (front matter `ogOwn: true` uses it).
+const pageCards = [
+  { slug: "playbook", label: "Free · for first-time app builders", title: "The App Playbook: from an idea to Google Play", motif: "playbook" }
+];
 
 // --- the card, as a page
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -65,6 +73,10 @@ h1 { font: 800 64px/1.06 var(--font-display); letter-spacing: -.03em; text-wrap:
 .side.fig-side { width: 500px; padding: 14px; }
 .side.photo { width: 420px; height: 518px; }
 .side.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.side.motif-side { width: 400px; height: 400px; background: none; color: #f4f6f2; }
+.motif-side svg { width: 100%; height: 100%; overflow: visible; }
+.motif-side svg > * { opacity: .45; stroke-width: 1.4; }
+.motif-side svg > .a { stroke: #f6e016; opacity: 1; stroke-width: 2; }
 .portrait { position: absolute; right: 0; top: 0; width: 430px; height: 630px; object-fit: cover; object-position: 50% 20%; }
 ${figCss}
 </style>
@@ -86,6 +98,8 @@ const entryCard = (c) => {
   else if (c.image) side = `<div class="side photo"><img src="${c.image}" alt=""></div>`;
   return page(`<div class="card"><div class="text">${brand}<div class="mid"><p class="label">${esc(c.label)}</p><h1>${esc(c.title)}</h1></div><div class="bar"></div></div>${side}</div>`);
 };
+const pageCard = (c) => page(`<div class="card"><div class="text">${brand}<div class="mid"><p class="label">${esc(c.label)}</p><h1>${esc(c.title)}</h1></div><div class="bar"></div></div>
+<div class="side motif-side">${readFileSync(`src/_includes/motifs/${c.motif}.svg`, "utf8")}</div></div>`);
 const defaultCard = page(`<img class="portrait" src="${site.photo}" alt="">
 <div class="card" style="padding-right: 494px"><div class="text">${brand}<div class="mid"><p class="label">${esc(site.role)} of ${esc(site.subject)}</p><h1>${esc(site.formalName)}</h1>
 <p style="margin-top: 22px; font: 500 26px/1.35 var(--font-text); color: #a9b8ae">${esc(site.institution)}</p></div><div class="bar"></div></div></div>`);
@@ -115,7 +129,8 @@ const shoot = async (name, html) => {
   console.log(`${name}.jpg ${Math.round((await stat(out)).size / 1024)} KB`);
 };
 try {
-  const jobs = [["default", defaultCard], ...cards.map((c) => [c.slug, entryCard(c)])];
+  const all = [["default", defaultCard], ...cards.map((c) => [c.slug, entryCard(c)]), ...pageCards.map((c) => [c.slug, pageCard(c)])];
+  const jobs = only.length ? all.filter(([n]) => only.includes(n)) : all;
   for (let i = 0; i < jobs.length; i += 4) await Promise.all(jobs.slice(i, i + 4).map(([n, h]) => shoot(n, h)));
 } finally {
   server.close();

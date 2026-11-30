@@ -1,0 +1,199 @@
+---
+layout: layouts/base.njk
+title: The App Playbook
+seoTitle: "The App Playbook: build your first app"
+permalink: /playbook/
+description: "A free, step-by-step playbook for first-time app builders: twelve stages from idea to Google Play, with a gate at each one. Hand it to your AI coding agent and decide as you go."
+keywords: [app playbook, vibe coding, first app, build an Android app, Expo, Google Play, AI coding agent, Claude Code]
+pageCss: /assets/playbook/playbook.css
+pageScript: /assets/playbook/playbook.js
+ogOwn: true
+---
+{%- set pb = playbook -%}
+<div class="wrap playbook-page">
+  <header class="page-head pb-head">
+    <p class="eyebrow">For first-time app builders</p>
+    <h1>The App <span class="hl">Playbook</span></h1>
+    <p class="lead">Twelve stages from an idea to Google Play, written for you and your AI coding agent. The agent does the work. You decide at every gate.</p>
+    <p class="actions">
+      <a class="button" href="/assets/playbook/PLAYBOOK.md" download="PLAYBOOK.md">Download PLAYBOOK.md</a>
+      <button class="button ghost" type="button" data-copy-file="/assets/playbook/PLAYBOOK.md">Copy it for your agent</button>
+    </p>
+    <p class="pb-head-note">Free · version {{ pb.version }} · <a href="{{ pb.repo }}" rel="noopener">On GitHub ↗</a></p>
+    <span class="head-motif">{% include "motifs/playbook.svg" %}</span>
+  </header>
+
+  <section class="pb-section pb-how" aria-labelledby="how-title">
+    <div class="section-head">
+      <h2 id="how-title">Three steps to start</h2>
+    </div>
+    <ol class="pb-steps">
+      {% for s in pb.howTo %}
+        <li>
+          <span class="pb-step-n" aria-hidden="true">{{ s.n }}</span>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.text }}</p>
+        </li>
+      {% endfor %}
+    </ol>
+    <div class="pb-prompt">
+      <p class="pb-label">Your first message to the agent</p>
+      <p class="pb-prompt-text" id="start-prompt">{{ pb.startPrompt }}</p>
+      <button class="pb-copy" type="button" data-copy="#start-prompt">Copy</button>
+    </div>
+  </section>
+
+  <section class="pb-section pb-needs" aria-labelledby="needs-title">
+    <div class="section-head">
+      <div>
+        <h2 id="needs-title">What you need</h2>
+        <p class="pb-intro">Most of it is free. Your agent installs the tools with you at stage 4, so you only need to know what each one is for.</p>
+      </div>
+    </div>
+
+    <div class="pb-need-group">
+      <h3>Accounts</h3>
+      <ul class="pb-rows">
+        {% for a in pb.accounts %}
+          <li>
+            <span class="pb-row-name">{{ a.name }}</span>
+            <span class="pb-row-tags"><span class="pb-cost">{{ a.cost }}</span><span class="pb-need{% if a.need == 'Needed' %} is-needed{% endif %}">{{ a.need }}</span></span>
+            <span class="pb-row-what">{{ a.what }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="pb-need-group">
+      <h3>On your computer</h3>
+      <ul class="pb-rows">
+        {% for t in pb.tools %}
+          <li>
+            <span class="pb-row-name">{{ t.name }}</span>
+            <span class="pb-row-tags"><span class="pb-need{% if t.need == 'Needed' %} is-needed{% endif %}">{{ t.need }}</span></span>
+            <span class="pb-row-what">{{ t.what }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="pb-need-group">
+      <h3>Skills for your agent <span class="pb-optional">optional, all free</span></h3>
+      <p class="pb-intro">Skills are instruction packs your agent reads before it works. Add one from your project folder with <code>npx skills add</code> and the repository's name.</p>
+      <ul class="pb-skills">
+        {% for k in pb.skills %}
+          <li>
+            <h4>{{ k.name }}</h4>
+            <p>{{ k.what }}</p>
+            <div class="pb-cmd"><code id="skill-{{ loop.index }}">npx skills add {{ k.repo }}</code><button class="pb-copy" type="button" data-copy="#skill-{{ loop.index }}" aria-label="Copy the command for {{ k.name }}">Copy</button></div>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="pb-section pb-stages" aria-labelledby="stages-title">
+    <div class="section-head">
+      <div>
+        <h2 id="stages-title">The twelve stages</h2>
+        <p class="pb-intro">Each stage ends at a gate: the agent stops, shows you what it made, and waits for your yes.</p>
+      </div>
+    </div>
+    <div class="pb-stage-layout">
+      <nav class="pb-index" aria-label="Stages">
+        <ol>
+          {% for s in pb.stages %}<li><a href="#{{ s.id }}"><span>{{ loop.index }}</span>{{ s.title }}</a></li>{% endfor %}
+        </ol>
+      </nav>
+      <ol class="pb-stage-list">
+        {% for s in pb.stages %}
+          <li class="pb-stage" id="{{ s.id }}">
+            <p class="pb-stage-n">Stage {{ loop.index }} of {{ pb.stages | length }}</p>
+            <h3>{{ s.title }}</h3>
+            <p class="pb-goal">{{ s.goal }}</p>
+            <ul class="pb-points">
+              {% for p in s.points %}<li>{{ p }}</li>{% endfor %}
+            </ul>
+            {% if s.gate %}<p class="pb-gate"><span>Gate</span>{{ s.gate }}</p>{% endif %}
+            {% if s.trap %}<p class="pb-trap"><span>Watch out</span>{{ s.trap }}</p>{% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+
+  <section class="pb-section pb-rules" aria-labelledby="rules-title">
+    <div class="section-head">
+      <div>
+        <h2 id="rules-title">Ground rules</h2>
+        <p class="pb-intro">They hold at every stage. Your agent reads them first.</p>
+      </div>
+    </div>
+    <ol class="pb-rule-grid">
+      {% for r in pb.rules %}
+        <li><h3>{{ r.title }}</h3><p>{{ r.text }}</p></li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="pb-section pb-traps" aria-labelledby="traps-title">
+    <div class="section-head">
+      <div>
+        <h2 id="traps-title">Traps we fell into</h2>
+        <p class="pb-intro">Building four apps taught these. You can skip them.</p>
+      </div>
+    </div>
+    <ul class="pb-trap-list">
+      {% for t in pb.traps %}
+        <li><p class="pb-trap-what">{{ t.what }}</p><p class="pb-trap-fix">{{ t.fix }}</p></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="pb-section pb-words" aria-labelledby="words-title">
+    <div class="section-head">
+      <h2 id="words-title">Words you'll meet</h2>
+    </div>
+    <dl class="pb-word-grid">
+      {% for w in pb.words %}<div><dt>{{ w.term }}</dt><dd>{{ w.def }}</dd></div>{% endfor %}
+    </dl>
+  </section>
+
+  <section class="pb-section pb-templates" aria-labelledby="templates-title">
+    <div class="section-head">
+      <div>
+        <h2 id="templates-title">Templates</h2>
+        <p class="pb-intro">A few from the file, ready to copy. PLAYBOOK.md has them all, with PRODUCT.md and PLAN.md too.</p>
+      </div>
+    </div>
+    <div class="pb-template-list">
+      {% for t in pb.templates %}
+        <details class="pb-template">
+          <summary><span class="pb-template-title">{{ t.title }}</span><span class="pb-template-note">{{ t.note }}</span></summary>
+          <div class="pb-template-body">
+            <button class="pb-copy" type="button" data-copy="#tpl-{{ loop.index }}">Copy</button>
+            <pre id="tpl-{{ loop.index }}">{{ t.body }}</pre>
+          </div>
+        </details>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+
+<section class="closing pb-closing">
+  <div class="wrap closing-grid">
+    <div>
+      <h2>Your first app can be on a phone this month.</h2>
+      <p class="actions">
+        <a class="button" href="/assets/playbook/PLAYBOOK.md" download="PLAYBOOK.md">Download PLAYBOOK.md</a>
+        <a class="button ghost" href="{{ pb.repo }}" rel="noopener">See it on GitHub ↗</a>
+      </p>
+    </div>
+    <ul class="invite-list">
+      <li><a href="{{ site.heartApps.url }}" rel="noopener"><span class="invite-word">See</span><span class="invite-note">Four apps built this way, on Heart Apps</span><span class="invite-go" aria-hidden="true">→</span></a></li>
+      <li><a href="{{ pb.repo }}/issues" rel="noopener"><span class="invite-word">Improve</span><span class="invite-note">Suggest a fix or a missing step on GitHub</span><span class="invite-go" aria-hidden="true">→</span></a></li>
+      <li><a href="/contact/"><span class="invite-word">Ask</span><span class="invite-note">Run a workshop for your students</span><span class="invite-go" aria-hidden="true">→</span></a></li>
+    </ul>
+  </div>
+</section>
+<p class="sr-only" aria-live="polite" id="pb-status"></p>
