@@ -10,7 +10,7 @@ By Inigo. Written from building and shipping four Android apps with AI coding ag
 > wait for my answer."* You make the decisions; the agent does the work. You don't need to know how to code, but you
 > do need to read what the agent shows you at each gate.
 
-Version 1.0, 30 November 2026. The stack here is Expo and React Native for Android. Tools change fast, so the agent
+Version 1.1, 11 December 2026. The stack here is Expo and React Native for Android. Tools change fast, so the agent
 should check current documentation instead of trusting its memory.
 
 ---
@@ -184,12 +184,55 @@ stage in front of you.
   for a journal, the college calendar for a campus app.
 - The agent writes **DESIGN.md**: colours with rules for each, fonts, spacing, shapes, components, motion, do's and
   don'ts. (The impeccable skill does this well.)
-- See it before it's built: ask for a design page with two or three palettes and two or three key screens to compare.
+- **Find the look from real designs you pick by number** (below), before the agent draws directions of its own.
+  This is the step that worked for us: three rounds of the agent's own sketches missed, and one numbered board hit at
+  once.
+- See it before it's built: ask for a design page with the app's own key screens in the look you picked, or two or
+  three palettes to compare.
 - Signs of AI-made design to avoid: purple gradients, glowing edges, gradient text, emoji as labels, see-through panels
   over text, everything in cards, uppercase labels everywhere.
-- If you dislike the whole direction, say so and start again from references you like, rather than patching.
+- If you dislike the whole direction, say which part is wrong (colour, type, layout or mood), or go back to the board,
+  rather than patching.
 
-**Gate 3:** you approve the palette, type and key screens.
+**Finding the look: the numbered board.**
+
+*Where to look.* Everything here is free, and enough on its own:
+
+| Source | What it shows |
+| --- | --- |
+| Dribbble (tag pages such as `dribbble.com/tags/free-app`, and searches for your kind of app) | Bold concepts: colour, type, layout |
+| Threads, the #designthreads tag, Top tab (you sign in yourself) | What designers save and like right now |
+| Google Play and App Store listings of the top apps of your kind | Shipped apps' best screens |
+| The top three to five apps themselves, installed and screenshotted | Real flows: Home, a detail page, the main task |
+| Behance, Pinterest, Figma Community | Case studies with reasons, moods, free UI kits |
+| Google Play icons in your category (about 200) | What icons the field already uses |
+| A collection of real DESIGN.md files, such as `voltagent/awesome-design-md` | How real products write down a design system |
+
+If your agent has paid connectors such as **Mobbin** or **Uizze** (shipped apps, screen by screen and flow by flow),
+use them too. Without them, the free sources above do the job. On Dribbble, judge the screen, not the poster around the
+phone. Every reference is for looking at only: other people's work is never copied into your app or its listing.
+
+*The steps.*
+1. Say the problem in one line, such as "it looks like every other app".
+2. The agent gathers about 200 designs of your kind of app, at full size.
+3. It narrows them to about 36 (the strongest, with variety, no near-duplicates), groups them into about four looks,
+   **numbers them 1 to 36 straight through**, and lays them out on one page for you to scroll.
+4. You answer one question: *which numbers do you like, and what is it about them: the colour, the type, the layout or
+   the mood?* Picks from several groups are normal. (We picked 18 of 36.)
+5. The agent reads every pick against the same points (colour temperature, accent colour, colour blocks, type,
+   imagery, layout, controls, mood). **What more than half share becomes a rule**; what only a few share becomes an
+   option. It names the look in two or three words and lists what it changes in DESIGN.md.
+6. Decide what keeps the app its own, so it isn't any of the references: the accent colour (from the icon), the one
+   thing Home leads with, a material from the app's world (paper, wood, film), a mascot or none, one or two signature
+   animations, and its voice.
+7. The agent draws your app's main screens in the look, with its real fonts and demo content, checks the picture, then
+   shows you. On your yes it rewrites DESIGN.md, builds the colours and type first, then Home (with a screenshot), then
+   the rest, and checks day and night at normal and largest text.
+
+The icon can be found the same way: see about 200 icons in your category, ask for numbered rounds of three or four
+ideas, and if the rounds keep circling, ask for a round drawn from no references at all.
+
+**Gate 3:** you pick numbers from the board, then approve the palette, type and key screens.
 
 ### 4. Project setup
 
@@ -477,6 +520,8 @@ Read this first. Updated <date>.
 ### D7. Prompts that work
 
 - *"Show me three icon directions side by side at 1024, 48 and 24 pixels, on light and dark."*
+- *"Gather about 200 designs of <kind of app> from Dribbble, Threads, Behance and the store listings, narrow them to
+  36 in four looks, number them 1 to 36 on one page, and I'll pick numbers. Then tell me what my picks share."*
 - *"Fill every screen with worst-case data: very long names, empty lists, huge numbers, the biggest font. List what
   breaks and fix it."*
 - *"Read the built APK and tell me its signing certificate, versionCode, permissions and whether it requires any

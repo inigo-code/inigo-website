@@ -3,8 +3,8 @@
   "file": "https://github.com/inigo-code/app-playbook/blob/main/PLAYBOOK.md",
   "raw": "https://raw.githubusercontent.com/inigo-code/app-playbook/main/PLAYBOOK.md",
   "mirror": "https://inigo-code.github.io/app-playbook/",
-  "version": "1.0",
-  "updated": "2026-11-30",
+  "version": "1.1",
+  "updated": "2026-12-11",
   "startPrompt": "Read PLAYBOOK.md fully, then take me through it from stage 1. Stop at every gate and wait for my answer.",
   "howTo": [
     {
@@ -161,10 +161,12 @@
       "points": [
         "Give the app its own world: a cinema for a film diary, paper and ink for a journal, the college calendar for a campus app.",
         "The agent writes DESIGN.md: colours with rules, fonts, spacing, components, motion, do's and don'ts.",
-        "See two or three palettes and key screens on one page before anything is built.",
+        "Find the look from real designs: the agent gathers about 200 from Dribbble, Threads, Behance and the store listings (free; Mobbin or Uizze too if connected), numbers 36 of them on one board, and you pick numbers.",
+    "What more than half your picks share becomes the rules. Then the app gets things of its own: an accent from its icon, a material from its world, a signature move.",
+    "See your own key screens in that look on one page before anything is built.",
         "Avoid the signs of AI-made design: purple gradients, glows, gradient text, emoji labels, see-through panels over text."
       ],
-      "gate": "You approve the palette, type and key screens."
+      "gate": "You pick numbers from the board, then approve the palette, type and key screens."
     },
     {
       "id": "setup",
