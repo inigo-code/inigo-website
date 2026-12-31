@@ -14,6 +14,26 @@ layout: layouts/base.njk
     <div class="hero-text">
       <p class="hero-eyebrow"><span>{{ site.role }} of <span class="nowrap">{{ site.subject }}</span>, <span class="nowrap">St. Joseph's College</span></span></p>
       <h1 class="hero-name"><span>Inigo Papu</span> <span class="hl">Vinodhan</span></h1>
+      <script>
+        // Before the first paint, the name is split into letters so they can rise one after another (style.css).
+        // Screen readers get the plain name once; the pieces are hidden from them.
+        (() => {
+          const name = document.currentScript.previousElementSibling, label = name.textContent;
+          if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          const make = (cls, text = "") => Object.assign(document.createElement("span"), { className: cls, textContent: text });
+          [...name.children].forEach((line) => {
+            let i = 0;
+            const words = line.textContent.split(" ").map((word) => {
+              const w = make("w"); w.setAttribute("aria-hidden", "true");
+              w.append(...[...word].map((c) => { const ch = make("ch", c); ch.style.setProperty("--i", i++); return ch; }));
+              return w;
+            });
+            line.replaceChildren(...words.flatMap((w, n) => (n ? [" ", w] : [w])));
+          });
+          name.append(make("sr-only", label));
+          name.dataset.split = "letters";
+        })();
+      </script>
       <p class="hero-lead">I teach management, research how work shapes people, and founded <a href="/community/">TOSS Charitable Trust</a>, a youth-led organisation that has served Tiruchirappalli since 2009.</p>
       <p class="actions">
         <a class="button" href="/about/">Read my story</a>
@@ -25,11 +45,19 @@ layout: layouts/base.njk
       <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
         <defs><path id="seal-path" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
         <circle cx="60" cy="60" r="58"/>
-        <text><textPath href="#seal-path" textLength="286" lengthAdjust="spacing">TEACH · RESEARCH · SERVE · SINCE 2009 ·</textPath></text>
+        <g class="seal-ring"><text><textPath href="#seal-path" textLength="286" lengthAdjust="spacing">TEACH · RESEARCH · SERVE · SINCE 2009 ·</textPath></text></g>
         <path class="seal-heart" d="M60 74 C44 63 46 49 54 49 C57 49 59 51 60 53 C61 51 63 49 66 49 C74 49 76 63 60 74 Z"/>
       </svg>
     </div>
   </div>
+  <script>
+    // The hero's entrance waits for its typeface and photo, so neither arrives halfway through it: 0.7 s at most.
+    (() => {
+      const ready = [document.fonts.load('900 1em "Red Hat Display"'), document.fonts.load('400 1em "Red Hat Text"'), document.querySelector(".hero-portrait img").decode()];
+      Promise.race([Promise.allSettled(ready), new Promise((r) => setTimeout(r, 700))])
+        .then(() => requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add("hero-ready"))));
+    })();
+  </script>
   <div class="wrap hero-press">
     <a href="/press/">
       <span class="hero-press-label">In the news</span>

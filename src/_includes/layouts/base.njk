@@ -53,7 +53,7 @@
   {% if layout == 'layouts/entry.njk' and (image or figure) %}<link rel="expect" href="#entry-media" blocking="render">{% endif %}
   {% if pageScript %}<script type="module" src="{{ pageScript }}"></script>{% endif %}
   <script src="/assets/fx.js" defer></script>
-  <script>document.documentElement.classList.add("js"); if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(() => document.documentElement.classList.add("reveal-on"));</script>
+  <script>document.documentElement.classList.add("js"); if (document.referrer.startsWith(location.origin + "/") && performance.getEntriesByType("navigation")[0]?.type !== "reload") document.documentElement.classList.add("been-here"); if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(() => document.documentElement.classList.add("reveal-on"));</script>
   <script>
     // Between a list and one of its pages, the card's picture travels into the page it opens, and back again.
     // The movement is in style.css (view transitions); this only says which two pictures are the same one.

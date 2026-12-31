@@ -1,4 +1,4 @@
-// The motion layer, kept quiet: a portrait that turns slightly toward the pointer, letters that flip up once,
+// The motion layer, kept quiet: a portrait that turns slightly toward the pointer, letters that flip up once at the foot of the page,
 // and figures that count up. Nothing here runs when the visitor asks for reduced motion, and the page reads
 // the same without it.
 (() => {
@@ -41,7 +41,6 @@
     el.append(sr);
   };
 
-  split(document.querySelector(".hero-name"));
   split(document.querySelector(".brand-giant"));
   split(document.querySelector(".closing h2"), false);
 

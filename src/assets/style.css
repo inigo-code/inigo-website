@@ -218,11 +218,11 @@ h2.kicker { font: 600 .95rem/1.3 var(--font-text); letter-spacing: 0; }
 .hero-portrait { position: relative; max-width: clamp(16rem, calc((100vh - 13rem) * .8), 27rem); justify-self: end; width: 100%; }
 .hero-portrait::before { content: ""; position: absolute; inset: 1.25rem 1.25rem -1.25rem -1.25rem; background: var(--accent); border-radius: var(--radius); }
 .hero-portrait img { position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); background: var(--accent); }
-.seal { position: absolute; left: -3.5rem; bottom: 3.5rem; width: 8.5rem; height: 8.5rem; transition: transform 1.4s var(--ease); }
+.seal { position: absolute; left: -3.5rem; bottom: 3.5rem; width: 8.5rem; height: 8.5rem; }
 .seal circle { fill: var(--brand-bg); stroke: var(--accent); stroke-width: 2; }
 .seal text { fill: var(--brand-ink); font: 700 10.4px var(--font-display); letter-spacing: 1.6px; }
 .seal-heart { fill: var(--accent); }
-.hero-portrait:hover .seal { transform: rotate(-120deg); }
+.seal-ring, .seal text, .seal-heart { transform-origin: 60px 60px; }
 .hero-press { margin-top: clamp(3.5rem, 8vw, 6rem); }
 .hero-press a {
   display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 2rem;
@@ -234,21 +234,11 @@ h2.kicker { font: 600 .95rem/1.3 var(--font-text); letter-spacing: 0; }
 .hero-press a:hover .masthead, .hero-press a:hover .hero-press-count { color: var(--accent); }
 .hero-press a:hover .hero-press-count { transform: translateX(4px); }
 
-/* Hero enters once on load. All load entrances hang off html.reveal-on, which the page head adds on the first
-   animation frame: where no frame is ever drawn (a background pane, some page snapshotters) the content simply shows. */
-@media (prefers-reduced-motion: no-preference) {
-  .reveal-on .hero-text > * { animation: rise .8s var(--ease) both; }
-  .reveal-on .hero-text > :nth-child(2) { animation-delay: .08s; }
-  .reveal-on .hero-text > :nth-child(3) { animation-delay: .18s; }
-  .reveal-on .hero-text > :nth-child(4) { animation-delay: .26s; }
-  .reveal-on .hero-portrait { animation: settle 1s var(--ease) .15s both; }
-  .reveal-on .hero-portrait::before { animation: slide 1s var(--ease) .35s both; }
-  .reveal-on .hero-name .hl::after { animation: draw .9s var(--ease) .7s both; }
-  .reveal-on .hero-press { animation: fade 1s var(--ease) .5s both; }
-}
+/* All load entrances hang off html.reveal-on, which the page head adds on the first animation frame: where no
+   frame is ever drawn (a background pane, some page snapshotters) the content simply shows. The hero's own
+   entrance is under "Depth and motion". */
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 @keyframes settle { from { opacity: 0; scale: .96; } }
-@keyframes slide { from { translate: 1.25rem -1.25rem; } }
 @keyframes draw { from { transform: scaleX(0); } }
 @keyframes fade { from { opacity: 0; } }
 
@@ -1420,6 +1410,7 @@ html:not(.js) .list-tools, html:not(.js) .essays-head { display: none; }
 /* ===== Depth and motion (with assets/fx.js) =====
    fx.js splits a few headings into words and letters, counts figures up, and feeds pointer positions into
    --px/--py (hero). None of it runs with reduced motion. */
+.hero-name .w { white-space: nowrap; }
 .hero-name .w, .hero-name .ch, .brand-giant .w, .brand-giant .ch, .closing h2 .w { display: inline-block; }
 .brand-giant .w { white-space: nowrap; }
 .read-progress { display: none; }
@@ -1429,19 +1420,49 @@ html:not(.js) .list-tools, html:not(.js) .essays-head { display: none; }
   .hero-grid { perspective: 1100px; }
   .hero-portrait { transform-style: preserve-3d; transform: rotateY(calc(var(--px, 0) * 6deg)) rotateX(calc(var(--py, 0) * -4deg)); }
   .hero-portrait img { box-shadow: 0 2.5rem 4rem -2rem rgba(0, 0, 0, .55); }
-  .reveal-on .hero-portrait { animation: swing-in 1.1s var(--ease) .1s both; }
+
+  /* The hero arrives as one short sequence, about a second and a half in all: the yellow line is drawn and the
+     name rises out of it; the yellow plate opens and the photo lifts off it; the seal is stamped on and its
+     heart beats once. It plays on arrival and on a reload. Coming home from another page of the site
+     (html.been-here, set in the page head) everything is simply there. */
+  .reveal-on:not(.been-here) {
+    .hero-name .hl::after { animation: draw .6s var(--ease) both; }
+    .hero-name .w { clip-path: inset(-.3em -.15em -.26em); }
+    .hero-name .hl .w { clip-path: inset(-.3em -.15em -.02em); }
+    .hero-name .ch { animation: name-rise .75s var(--ease) calc(.08s + var(--i) * 26ms) both; }
+    .hero-name .hl .ch { animation-delay: calc(.2s + var(--i) * 26ms); }
+
+    .hero-eyebrow, .hero-lead, .hero-text .actions { animation: rise .6s var(--ease) both; }
+    .hero-eyebrow::before { transform-origin: 10% 90%; animation: sprout .6s var(--ease) .25s both; }
+    .hero-lead { animation-delay: .32s; }
+    .hero-text .actions { animation-delay: .4s; }
+
+    .hero-portrait::before { animation: plate-open .6s var(--ease) .05s backwards, plate-back .6s ease-in-out .65s backwards; }
+    .hero-portrait img { animation: photo-lift .85s var(--ease) .25s backwards, photo-shadow .5s ease 1.1s backwards; }
+
+    .seal { animation: stamp .42s linear .85s both; }
+    .seal text { animation: ring-settle 1.3s var(--ease) .85s both; }
+    .seal-heart { animation: heart-beat .5s ease-in-out 1.2s both; }
+
+    .hero-press a > * { animation: rise .55s var(--ease) both; }
+    .hero-press a > :nth-child(1) { animation-delay: .5s; } .hero-press a > :nth-child(2) { animation-delay: .56s; }
+    .hero-press a > :nth-child(3) { animation-delay: .62s; } .hero-press a > :nth-child(4) { animation-delay: .68s; }
+    .hero-press a > :nth-child(n+5) { animation-delay: .74s; }
+  }
+  /* held on its first frame until the typeface and photo are in (index.njk) */
+  .reveal-on:not(.been-here, .hero-ready) .hero * { animation-play-state: paused; }
+  .reveal-on:not(.been-here, .hero-ready) .hero *::before, .reveal-on:not(.been-here, .hero-ready) .hero *::after { animation-play-state: paused; }
   @media (hover: hover) and (pointer: fine) {
     /* the yellow plate sits back, the seal floats forward: they part as the portrait turns */
     .hero-portrait::before { transform: translateZ(-40px) scale(1.04); }
-    .seal { transform: translateZ(50px); transition: rotate 1.4s var(--ease); }
-    .hero-portrait:hover .seal { transform: translateZ(50px); rotate: -120deg; }
+    .seal { transform: translateZ(50px); }
+    /* the words turn round the heart: under the pointer, and as the page scrolls away. The heart stays upright. */
+    .seal-ring { transform: rotate(0deg); transition: transform 1.4s var(--ease); }
+    .hero-portrait:hover .seal-ring { transform: rotate(-120deg); }
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      .seal-ring { animation: ring-turn linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    }
   }
-
-  /* The name flips up letter by letter */
-  .reveal-on .hero-text > .hero-name[data-split] { animation: none; }
-  .hero-name .w { perspective: 600px; }
-  .reveal-on .hero-name .ch { transform-origin: 50% 85%; animation: flip-up 1s var(--ease) calc(.1s + var(--i) * 38ms) both; }
-  .reveal-on .hero-name[data-split] .hl::after { animation-delay: 1.05s; }
 
   /* What I do: each big word stands up as its row arrives */
   .role-list a { perspective: 900px; }
@@ -1525,8 +1546,26 @@ html:not(.js) .list-tools, html:not(.js) .essays-head { display: none; }
     }
   }
 }
-@keyframes swing-in { from { opacity: 0; rotate: y -16deg; scale: .95; } }
-@keyframes flip-up { from { opacity: 0; transform: translateY(.3em) rotateX(-95deg); } }
+@keyframes name-rise { from { transform: translateY(1.3em); } }
+@keyframes sprout { from { opacity: 0; scale: .3; rotate: -50deg; } }
+/* flat while it opens (set back in depth, Chrome squares off the clip's corners), then it eases back behind the photo */
+@keyframes plate-open { from { clip-path: inset(100% 0 0 0 round var(--radius)); } to { clip-path: inset(0 0 0 0 round var(--radius)); } }
+@keyframes plate-back { from { transform: none; } }
+/* the photo starts where the plate is, and its shadow deepens once it has lifted clear */
+@keyframes photo-lift {
+  from { translate: -1.25rem 1.25rem; clip-path: inset(100% 0 0 0 round var(--radius)); }
+  to { translate: 0 0; clip-path: inset(0 0 0 0 round var(--radius)); }
+}
+@keyframes photo-shadow { from { box-shadow: 0 2.5rem 4rem -2rem rgba(0, 0, 0, 0); } }
+@keyframes stamp {
+  from { opacity: 0; scale: 1.4; }
+  14% { opacity: 1; scale: 1.38; animation-timing-function: cubic-bezier(.5, 0, .75, .6); }
+  55% { scale: .94; animation-timing-function: ease-out; }
+  to { scale: 1; }
+}
+@keyframes ring-settle { from { rotate: -150deg; } }
+@keyframes ring-turn { to { rotate: 200deg; } }
+@keyframes heart-beat { 35% { scale: 1.3; } 60% { scale: .95; } }
 @keyframes vt-fade-in { from { opacity: 0; } }
 @keyframes vt-card-out { to { opacity: 0; scale: .97; } }
 @keyframes vt-card-in { from { opacity: 0; scale: .97; } }
