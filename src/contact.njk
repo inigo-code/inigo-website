@@ -48,10 +48,10 @@ description: "How to reach Inigo Papu Vinodhan: email, the department at St. Jos
         <p class="field">
           <label for="f-topic">About</label>
           <select id="f-topic" name="topic">
-            <option>An invitation to speak</option>
-            <option>Research collaboration</option>
-            <option>A student project or internship</option>
-            <option>Volunteering with TOSS</option>
+            <option data-about="speak">An invitation to speak</option>
+            <option data-about="research">Research collaboration</option>
+            <option data-about="student">A student project or internship</option>
+            <option data-about="volunteer">Volunteering with TOSS</option>
             <option>Something else</option>
           </select>
         </p>
@@ -95,7 +95,12 @@ description: "How to reach Inigo Papu Vinodhan: email, the department at St. Jos
   // Send the form in place, so the visitor stays on the page. Without JavaScript it posts normally and lands on /contact/thanks/.
   (() => {
     const form = document.querySelector(".contact-form");
-    if (!form || !window.fetch) return;
+    if (!form) return;
+    // Links such as /contact/?about=research arrive with the topic already chosen.
+    const about = new URLSearchParams(location.search).get("about");
+    const chosen = about && [...form.elements.topic.options].find((o) => o.dataset.about === about);
+    if (chosen) chosen.selected = true;
+    if (!window.fetch) return;
     const status = form.querySelector(".form-status"), btn = form.querySelector("button[type=submit]");
     const fallback = `Please email me directly at {{ site.personalEmail }}.`;
     form.addEventListener("submit", async (e) => {

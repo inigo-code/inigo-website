@@ -694,6 +694,14 @@ html.reveal-on .in.in { opacity: 1; translate: none; }
 .note-card:has(a:focus-visible), .article-card:has(a:focus-visible), .article-lead:has(a:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
 .note-card a:focus-visible, .article-card a:focus-visible, .article-lead a:focus-visible { outline: none; box-shadow: none; }
 
+/* Resources: straight to a section, from the title band */
+.jump { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.jump a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1rem; border: 2px solid var(--brand-line); border-radius: 999px;
+  font: 600 .95rem/1 var(--font-text); color: var(--brand-ink); text-decoration: none; transition: border-color .2s var(--ease);
+}
+.jump a:hover { border-color: var(--brand-ink); }
+
 /* Resources: OR Lab, a compact list of links (the full descriptions are on /tools/or/) */
 .tool-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); column-gap: clamp(1.5rem, 3vw, 2.5rem); border-top: 2px solid var(--ink); }
 .tool-list a {
@@ -1342,6 +1350,14 @@ html:not(.js) .list-tools, html:not(.js) .essays-head { display: none; }
   .chips::-webkit-scrollbar { display: none; }
   .chip { flex-shrink: 0; white-space: nowrap; }
   .list-search { flex-basis: 100%; order: -1; }
+  /* Study notes become rows, with the diagram as a thumbnail, so the list can be scanned */
+  .note-grid { gap: .75rem; }
+  .note-card { flex-direction: row; align-items: stretch; }
+  .note-media { flex: 0 0 7.5rem; display: grid; align-items: center; background: #fbf7ea; border-bottom: 0; }
+  .note-body { flex: 1; min-width: 0; align-content: center; gap: .35rem; padding: 1rem; }
+  .note-body h3 { font-size: 1.1rem; }
+  .note-body .tag { padding: 0; background: none; color: var(--muted); }
+  .note-body .card-meta span + span, .note-body p:not(.card-meta) { display: none; }
   .course-grid { gap: 0; border-top: 1px solid var(--line); }
   .course-grid li { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .15rem .75rem; padding: .8rem 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; }
   .course-grid .cg-sem { grid-column: 1; order: 2; font-size: .8rem; }

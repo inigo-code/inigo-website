@@ -16,6 +16,7 @@ const ogCardFor = (page, isEntry) => {
 
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets");
+  eleventyConfig.ignores.add("src/assets/**"); // assets are only copied: PLAYBOOK.md is a download, not a page
   eleventyConfig.addPassthroughCopy("src/CNAME"); // tells GitHub Pages the site's domain: inigo.co.in
   let mdLib;
   eleventyConfig.amendLibrary("md", (md) => {

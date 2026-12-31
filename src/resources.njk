@@ -10,6 +10,14 @@ pageScript: /assets/list-filter.js
     <p class="eyebrow">For students</p>
     <h1>Resources</h1>
     <p class="lead">Study notes with diagrams, and two sets of free step-by-step tools, OR Lab and Stats Lab, from the B.B.A. papers I teach. Use them, print them and pass them on.</p>
+    <nav aria-label="On this page">
+      <ul class="jump">
+        <li><a href="#notes-title">Study notes</a></li>
+        <li><a href="#tools-title">{{ orlab.name }}</a></li>
+        <li><a href="#stats-title">{{ statlab.name }}</a></li>
+        <li><a href="#syllabus-title">Papers I teach</a></li>
+      </ul>
+    </nav>
     <span class="head-motif">{% include "motifs/notes.svg" %}</span>
   </header>
 
