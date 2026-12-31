@@ -26,7 +26,7 @@ layout: layouts/base.njk
     <span class="head-motif">{% include "motifs/" + motif + ".svg" %}</span>
   </header>
   {% if image or figure %}
-  <div class="entry-media">{% set d = { image: image, imageAlt: imageAlt, imageW: imageW, imageH: imageH, figure: figure } %}{% set decor = false %}{% include "media.njk" %}</div>
+  <div class="entry-media" id="entry-media">{% set d = { image: image, imageAlt: imageAlt, imageW: imageW, imageH: imageH, figure: figure } %}{% set decor = false %}{% include "media.njk" %}</div>
   {% endif %}
   {% if takeaways %}
   <aside class="takeaways" aria-labelledby="takeaways-title">

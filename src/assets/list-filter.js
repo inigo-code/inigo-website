@@ -47,7 +47,25 @@ for (const box of document.querySelectorAll("[data-list-filter]")) {
     value = chip ? v : "all";
   };
 
-  chips.forEach((c) => c.addEventListener("click", () => { pick(c.dataset.value); update(true); }));
+  // A chip pressed with a pointer glides the cards to their new places. Typing in the search box, and
+  // chips pressed from the keyboard, change the list at once.
+  let run = 0;
+  const glide = (change) => {
+    const root = document.documentElement, mine = ++run;
+    items.forEach((li, i) => { li.style.viewTransitionName = "card-" + i; });
+    root.classList.add("vt-list");
+    document.startViewTransition(change).finished.catch(() => {}).then(() => {
+      if (mine !== run) return; // a newer press has taken over
+      items.forEach((li) => { li.style.viewTransitionName = ""; });
+      root.classList.remove("vt-list");
+    });
+  };
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  chips.forEach((c) => c.addEventListener("click", (e) => {
+    const change = () => { pick(c.dataset.value); update(true); };
+    if (c.dataset.value === value) return;
+    e.detail && document.startViewTransition && !still.matches ? glide(change) : change();
+  }));
   input.addEventListener("input", () => update(true));
   input.addEventListener("keydown", (e) => { if (e.key === "Escape" && input.value) { input.value = ""; update(true); } });
   empty?.querySelector("button")?.addEventListener("click", () => { input.value = ""; value = "all"; update(true); input.focus(); });

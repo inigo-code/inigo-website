@@ -91,6 +91,7 @@ description: "How to reach Inigo Papu Vinodhan: email, the department at St. Jos
   </section>
 </div>
 
+<template id="sent-drawing">{% include "motifs/sent.svg" %}</template>
 <script>
   // Send the form in place, so the visitor stays on the page. Without JavaScript it posts normally and lands on /contact/thanks/.
   (() => {
@@ -116,8 +117,12 @@ description: "How to reach Inigo Papu Vinodhan: email, the department at St. Jos
           : { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
         const out = await res.json().catch(() => ({}));
         if (res.ok && String(out.success) === "true") {
+          // The panel keeps its height, so the page doesn't jump under the reader.
+          form.style.minHeight = form.offsetHeight + "px";
           form.innerHTML = `<div class="form-done" tabindex="-1"><p class="form-done-title">Thank you, your message is on its way.</p><p>I'll write back to ${data.email.replace(/[<>&"]/g, "")}.</p></div>`;
-          form.querySelector(".form-done").focus();
+          form.querySelector(".form-done").prepend(document.getElementById("sent-drawing").content.cloneNode(true));
+          form.querySelector(".form-done").focus({ preventScroll: true });
+          form.closest(".contact-form-wrap").scrollIntoView({ block: "nearest" });
           return;
         }
         status.textContent = (out.message && /activat/i.test(out.message))

@@ -255,7 +255,7 @@ h2.kicker { font: 600 .95rem/1.3 var(--font-text); letter-spacing: 0; }
 /* Scroll reveal, set up in the page head */
 .reveal-on .reveal, .reveal-on .clipping, .reveal-on .rail-item, .reveal-on .role-list li, .reveal-on .course-rows li {
   opacity: 0; translate: 0 22px;
-  transition: opacity .8s var(--ease), translate .8s var(--ease);
+  transition: opacity .6s var(--ease), translate .6s var(--ease);
 }
 html.reveal-on .in.in { opacity: 1; translate: none; }
 .reveal-on :is(.clipping, .rail-item, .role-list li, .course-rows li):nth-child(2) { transition-delay: .08s; }
@@ -1075,10 +1075,10 @@ a.with-icon:hover .icon { transform: translateY(-2px) scale(1.08); }
 .link-list a.with-icon { padding-block: .15rem; }
 
 /* Scroll reveal for cards and blocks (set up in base.njk; the class comes off when the rise ends) */
-.reveal-on .rv { opacity: 0; translate: 0 18px; transition: opacity .75s var(--ease) var(--d, 0ms), translate .75s var(--ease) var(--d, 0ms); }
+.reveal-on .rv { opacity: 0; translate: 0 18px; transition: opacity .6s var(--ease) var(--d, 0ms), translate .6s var(--ease) var(--d, 0ms); }
 /* with motion allowed, cards and blocks also tip up slightly as they rise */
 @media (prefers-reduced-motion: no-preference) {
-  .reveal-on .rv { transform: perspective(1200px) rotateX(6deg); transform-origin: 50% 0; transition: opacity .75s var(--ease) var(--d, 0ms), translate .75s var(--ease) var(--d, 0ms), transform .75s var(--ease) var(--d, 0ms); }
+  .reveal-on .rv { transform: perspective(1200px) rotateX(6deg); transform-origin: 50% 0; transition: opacity .6s var(--ease) var(--d, 0ms), translate .6s var(--ease) var(--d, 0ms), transform .6s var(--ease) var(--d, 0ms); }
   html.reveal-on .rv.in { transform: none; }
 }
 html.reveal-on .rv.in { opacity: 1; translate: none; }
@@ -1103,7 +1103,7 @@ html.reveal-on .rv.in { opacity: 1; translate: none; }
 .back-top a { color: var(--brand-muted); }
 .back-top a:hover { color: var(--brand-ink); }
 @media (prefers-reduced-motion: no-preference) {
-  .reveal-on .page-head > *, .reveal-on .entry-head > * { animation: rise .75s var(--ease) both; }
+  .reveal-on .page-head > *, .reveal-on .entry-head > * { animation: rise .55s var(--ease) both; }
   .reveal-on .page-head > :nth-child(2), .reveal-on .entry-head > :nth-child(2) { animation-delay: .07s; }
   .reveal-on .page-head > :nth-child(3), .reveal-on .entry-head > :nth-child(3) { animation-delay: .14s; }
   .reveal-on .page-head > :nth-child(n+4), .reveal-on .entry-head > :nth-child(n+4) { animation-delay: .21s; }
@@ -1111,10 +1111,19 @@ html.reveal-on .rv.in { opacity: 1; translate: none; }
   .reveal-on .head-motif .motif > .a { animation-duration: .9s; animation-delay: calc(.6s + var(--i) * 70ms); }
   .eyebrow::before, .kicker::before, .hero-eyebrow::before { transition: rotate .5s var(--ease); }
   .eyebrow:hover::before, .kicker:hover::before { rotate: -25deg; }
-  .nav:is(.open, :popover-open) a { animation: rise .5s var(--ease) both; }
-  .nav:is(.open, :popover-open) a:nth-child(3) { animation-delay: .04s; } .nav:is(.open, :popover-open) a:nth-child(4) { animation-delay: .08s; }
-  .nav:is(.open, :popover-open) a:nth-child(5) { animation-delay: .12s; } .nav:is(.open, :popover-open) a:nth-child(6) { animation-delay: .16s; }
-  .nav:is(.open, :popover-open) a:nth-child(7) { animation-delay: .2s; } .nav:is(.open, :popover-open) a:nth-child(8) { animation-delay: .24s; } .nav:is(.open, :popover-open) a:nth-child(9) { animation-delay: .28s; }
+  /* The phone menu drops from under the bar and is quicker to go than to come. Its links follow close behind. */
+  @media (max-width: 1080px) {
+    .nav[popover] {
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path .18s var(--ease), display .18s, overlay .18s; transition-behavior: allow-discrete;
+    }
+    .nav[popover]:popover-open { clip-path: inset(0); transition-duration: .3s; }
+    @starting-style { .nav[popover]:popover-open { clip-path: inset(0 0 100% 0); } }
+    .nav:is(.open, :popover-open) a { animation: rise .32s var(--ease) both; }
+    .nav:is(.open, :popover-open) a:nth-child(3) { animation-delay: 25ms; } .nav:is(.open, :popover-open) a:nth-child(4) { animation-delay: 50ms; }
+    .nav:is(.open, :popover-open) a:nth-child(5) { animation-delay: 75ms; } .nav:is(.open, :popover-open) a:nth-child(6) { animation-delay: .1s; }
+    .nav:is(.open, :popover-open) a:nth-child(7) { animation-delay: 125ms; } .nav:is(.open, :popover-open) a:nth-child(8) { animation-delay: .15s; } .nav:is(.open, :popover-open) a:nth-child(9) { animation-delay: 175ms; }
+  }
 }
 @keyframes motif-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
@@ -1138,6 +1147,11 @@ html.reveal-on .rv.in { opacity: 1; translate: none; }
 .lb-stage { margin: 0; min-height: 0; display: grid; place-items: center; padding: 0 clamp(1rem, 7vw, 6rem) 1.5rem; }
 .lb-stage img { max-width: 100%; max-height: calc(100dvh - 6.5rem); width: auto; height: auto; border-radius: var(--radius-sm); box-shadow: 0 30px 60px -20px rgb(0 0 0 / .6); }
 .lightbox[open] .lb-stage img { animation: settle .4s var(--ease); }
+/* When the photo grows out of its thumbnail, that movement replaces the viewer's own fade */
+.vt-photo .lightbox[open], .vt-photo .lightbox[open] .lb-stage img { animation: none; }
+.lb-stage { touch-action: pinch-zoom; }
+.lb-stage.is-zoomed { touch-action: auto; }
+.lb-stage img { -webkit-user-drag: none; user-select: none; }
 .lb-nav {
   position: absolute; top: 50%; margin-top: -24px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--brand-line);
   background: var(--brand-surface); color: var(--brand-ink); font-size: 1.9rem; line-height: 1; cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease), transform .2s var(--ease);
@@ -1182,10 +1196,21 @@ html.reveal-on .rv.in { opacity: 1; translate: none; }
 .form-foot .button:disabled { opacity: .7; cursor: progress; transform: none; }
 .form-status { font-weight: 600; font-size: .95rem; }
 .form-status.is-error { color: var(--danger); }
-.form-done { padding: 1.25rem 0; outline: none; }
+.form-done { padding: 1.25rem 0; outline: none; align-self: center; text-align: center; }
+.form-done:focus-visible { outline: none; box-shadow: none; } /* focused by script, so it is read out; it isn't a control */
+.form-done .motif { display: block; width: min(12rem, 60%); margin: 0 auto 1.25rem; overflow: visible; }
+.form-done .motif circle.a { fill: var(--accent); stroke: var(--accent-ink); }
+.form-done .motif path.a { stroke: var(--accent-ink); stroke-width: 2.6; }
 .form-done-title { font: 800 1.5rem/1.2 var(--font-display); letter-spacing: -0.02em; margin-bottom: .4rem; }
 .form-done p:not(.form-done-title) { color: var(--muted); }
-@media (prefers-reduced-motion: no-preference) { .form-done { animation: rise .6s var(--ease) both; } }
+@media (prefers-reduced-motion: no-preference) {
+  .form-done > p { animation: rise .5s var(--ease) .15s both; }
+  /* The envelope draws itself, then the tick lands on it */
+  .form-done .motif > * { stroke-dasharray: 1; animation: motif-draw .7s var(--ease) calc(var(--i) * 70ms) both; }
+  .form-done .motif circle.a { transform-box: fill-box; transform-origin: center; animation: tick-land .45s cubic-bezier(.34, 1.4, .64, 1) .6s both; }
+  .form-done .motif path.a { animation: motif-draw .35s var(--ease) .85s both; }
+}
+@keyframes tick-land { from { opacity: 0; transform: scale(.7); } }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 @media (max-width: 720px) {
   .contact-grid:has(.contact-form) { grid-template-columns: minmax(0, 1fr); }
@@ -1422,7 +1447,7 @@ html:not(.js) .list-tools, html:not(.js) .essays-head { display: none; }
   .role-list a { perspective: 900px; }
   .reveal-on .role-list li .role-word {
     transform-origin: 50% 100%; rotate: x -55deg; opacity: 0;
-    transition: transform .45s var(--ease), rotate 1s var(--ease) .12s, opacity .6s var(--ease) .12s;
+    transition: transform .45s var(--ease), rotate .75s var(--ease) .06s, opacity .4s var(--ease) .06s;
   }
   html.reveal-on .role-list li.in .role-word { rotate: x 0deg; opacity: 1; }
 
@@ -1441,12 +1466,55 @@ html:not(.js) .list-tools, html:not(.js) .essays-head { display: none; }
   .wordmark:hover .logo, .footer-name:hover .logo { transform: perspective(500px) rotateY(360deg); }
   .wordmark:active .logo { transform: perspective(500px) rotateY(360deg) scale(.94); }
 
-  /* Moving between pages: the old page lifts away, the new one rises in; the top bar stays put */
+  /* Moving between pages: the new page fades in over the old one, which stays solid underneath, so no light
+     ground shows through dark bands halfway. The top bar stays put. */
   @view-transition { navigation: auto; }
-  ::view-transition-old(root) { animation: vt-out .2s ease-in both; }
-  ::view-transition-new(root) { animation: vt-in .45s var(--ease) both; }
+  ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) { animation: vt-fade-in .24s ease both; }
+  ::view-transition-old(topbar) { display: none; }
+  ::view-transition-new(topbar) { animation: none; }
+  ::view-transition { pointer-events: none; }
   .topbar { view-transition-name: topbar; }
+
+  /* The yellow pill slides along the menu to the page being opened */
+  @media (min-width: 1081px) {
+    .nav a[aria-current="page"] { view-transition-name: nav-current; }
+    ::view-transition-group(nav-current) { animation-duration: .35s; animation-timing-function: var(--ease); background: #f6e016; border-radius: 999px; overflow: clip; }
+    ::view-transition-old(nav-current), ::view-transition-new(nav-current) { width: 100%; height: 100%; object-fit: none; animation-duration: .2s; }
+  }
+
+  /* A card's picture travels into the page it opens (the head script pairs the two up) */
+  ::view-transition-group(entry-picture) { animation-duration: .42s; animation-timing-function: var(--ease); border-radius: 18px; overflow: clip; }
+  ::view-transition-old(entry-picture), ::view-transition-new(entry-picture) { width: 100%; height: 100%; object-fit: cover; animation-duration: .25s; }
+
+  /* Filtering: cards glide to their places, and the rest of the page cross-fades (list-filter.js) */
+  .vt-list :is(.note-card, .article-card, .article-lead) { view-transition-class: card; }
+  .vt-list .to-top { view-transition-name: to-top; }
+  ::view-transition-group(.card) { animation-duration: .34s; animation-timing-function: var(--ease); }
+  ::view-transition-old(.card):only-child { animation: vt-card-out .15s ease-out both; }
+  ::view-transition-new(.card):only-child { animation: vt-card-in .28s var(--ease) .06s both; }
+
+  /* Photo viewer: the photo grows out of its thumbnail and goes back to it */
+  .vt-photo .topbar, .vt-photo .nav a[aria-current="page"] { view-transition-name: none; }
+  ::view-transition-group(photo) { animation-duration: .36s; animation-timing-function: var(--ease); border-radius: 10px; overflow: clip; }
+  ::view-transition-old(photo), ::view-transition-new(photo) { width: 100%; height: 100%; object-fit: cover; animation-duration: .2s; }
 }
+
+/* Questions, contents lists and worked steps unfold and fold (browsers without interpolate-size open them at once) */
+@media screen {
+  :is(.faq details, .toc details, .pb-template, .lab-steps)::details-content { interpolate-size: allow-keywords; overflow: clip; overflow-clip-margin: 6px; contain: layout; }
+  :is(.faq details, .toc details, .pb-template, .lab-steps):not([open])::details-content { block-size: 0; opacity: 0; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  :is(.faq details, .toc details, .pb-template, .lab-steps)::details-content {
+    transition: block-size .26s var(--ease), opacity .2s ease, content-visibility .26s; transition-behavior: allow-discrete;
+  }
+}
+
+/* Everything that can be pressed gives a little under the finger */
+.menu-toggle, .jump a, .lab-chip { transition: transform .16s var(--ease), background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease); }
+.menu-toggle:active, .jump a:active, .lab-chip:active { transform: scale(.96); }
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
     /* Articles and notes: a thin yellow line across the top shows how far you have read */
@@ -1459,8 +1527,9 @@ html:not(.js) .list-tools, html:not(.js) .essays-head { display: none; }
 }
 @keyframes swing-in { from { opacity: 0; rotate: y -16deg; scale: .95; } }
 @keyframes flip-up { from { opacity: 0; transform: translateY(.3em) rotateX(-95deg); } }
-@keyframes vt-out { to { opacity: 0; translate: 0 -10px; } }
-@keyframes vt-in { from { opacity: 0; translate: 0 18px; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
+@keyframes vt-card-out { to { opacity: 0; scale: .97; } }
+@keyframes vt-card-in { from { opacity: 0; scale: .97; } }
 @keyframes read-grow { from { transform: scaleX(0); } }
 
 /* CV: the training mix, and sub-headings inside a CV block */
@@ -1507,4 +1576,7 @@ a.feature-go { position: relative; z-index: 1; min-height: 44px; padding-block: 
   .feature-card:hover, .article-lead:hover, .article-card:hover, .note-card:hover, .clipping:hover, .about-trio li:hover { transform: none; }
   .article-lead:hover .feature-arrow, .feature-card:hover .feature-arrow { transform: none; }
   .note-card:hover .note-media .fig, .article-card:hover .article-media :is(img, .fig), .article-lead:hover .article-media :is(img, .fig) { transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .note-card:active, .article-card:active, .article-lead:active { transform: scale(.985); transition-duration: .12s; }
 }
