@@ -214,8 +214,13 @@ const sculpture = (canvas, space, sets, { tilt, count, sway, pointerArea }) => {
   const buf = (name, n) => { const b = gl.createBuffer(), at = gl.getAttribLocation(pr, name); return (data) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, n, gl.FLOAT, false, 0, 0); }; };
   const putA = buf("a", 4), putB = buf("b", 4), putS = buf("s", 3);
   const flat = (o) => { const v = new Float32Array(count * 4), z = new Float32Array(count); o.forEach((p, i) => { v.set(p.slice(0, 4), i * 4); z[i] = p[4]; }); return { v, z }; };
-  const cloud = flat(Array.from({ length: count }, () => { const q = rnd() * TAU, r = .5 + rnd() * 1.5; return [Math.cos(q) * r, (rnd() - .5) * 2.4, Math.sin(q) * r, 0, .6]; }));
-  let from = cloud, to = cloud, m = 1, began = 0, dur = 1700, W = 1, H = 1, ratio = 1, cx = 0, cy = 0, scale = 1;
+  // Where the dots set off from: a loose haze round the shape itself. It thins out with no edge of its own and stays
+  // inside the canvas, whose straight sides would otherwise cut it into a square.
+  const haze = ({ v }) => flat(Array.from({ length: count }, (_, i) => {
+    const near = .5 + rnd() * .6, p = [0, 1, 2].map((j) => v[i * 4 + j] * near + gauss() * .34), l = Math.hypot(...p), k = l > .9 ? (.9 + .6 * (1 - Math.exp((.9 - l) / .6))) / l : 1;
+    return [p[0] * k, p[1] * k, p[2] * k, v[i * 4 + 3], .5];
+  }));
+  let from, to, m = 1, began = 0, dur = 1700, W = 1, H = 1, ratio = 1, cx = 0, cy = 0, scale = 1;
   let tiltFrom = tilt[0], tiltTo = tilt[0], yaw = 0, pitch = 0, aimYaw = 0, aimPitch = 0, mx = -1e4, my = -1e4, raf = 0, seen = true, last = 0, clock = 0;
   const load = () => {
     putA(from.v); putB(to.v);
@@ -229,7 +234,7 @@ const sculpture = (canvas, space, sets, { tilt, count, sway, pointerArea }) => {
   };
   const ease = (x) => 1 - Math.pow(1 - x, 3);
   const draw = (now) => {
-    raf = 0;
+    raf = 0; if (!to) return;
     const dt = Math.min(50, now - (last || now)); last = now; clock += dt;
     if (began) { m = Math.min(1, (now - began) / dur); if (m === 1) began = 0; }
     yaw += (aimYaw - yaw) * .06; pitch += (aimPitch - pitch) * .06;
@@ -244,6 +249,7 @@ const sculpture = (canvas, space, sets, { tilt, count, sway, pointerArea }) => {
   const api = {
     paused: false, wake,
     show(i) {
+      const first = !to;
       if (m < 1 && !calm.matches) { // called away mid-move: set off from wherever each dot is now
         const v = new Float32Array(count * 4), z = new Float32Array(count);
         for (let k = 0; k < count; k++) {
@@ -254,6 +260,7 @@ const sculpture = (canvas, space, sets, { tilt, count, sway, pointerArea }) => {
         tiltFrom += (tiltTo - tiltFrom) * ease(m); from = { v, z };
       } else { from = to; tiltFrom = tiltTo; }
       to = typeof sets[i] === "function" ? (sets[i] = flat(fit(sets[i](), count))) : sets[i];
+      if (first) from = haze(to);
       tiltTo = tilt[i]; load();
       if (calm.matches) { m = 1; began = 0; tiltFrom = tiltTo; } else { m = 0; began = performance.now(); last = 0; }
       wake();
