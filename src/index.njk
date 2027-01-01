@@ -53,7 +53,7 @@ layout: layouts/base.njk
   <script>
     // The hero's entrance waits for its typeface and photo, so neither arrives halfway through it: 0.7 s at most.
     (() => {
-      const ready = [document.fonts.load('900 1em "Red Hat Display"'), document.fonts.load('400 1em "Red Hat Text"'), document.querySelector(".hero-portrait img").decode()];
+      const ready = [document.fonts.load('900 1em "Shrikhand"', "Inigo Papu Vinodhan"), document.fonts.load('400 1em "Red Hat Text"'), document.querySelector(".hero-portrait img").decode()];
       Promise.race([Promise.allSettled(ready), new Promise((r) => setTimeout(r, 700))])
         .then(() => requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add("hero-ready"))));
     })();

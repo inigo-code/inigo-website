@@ -24,6 +24,7 @@
   --font-display: "Red Hat Display", system-ui, sans-serif;
   --font-text: "Red Hat Text", system-ui, sans-serif;
   --font-news: "Newsreader", Georgia, serif;
+  --font-name: "Shrikhand", "Red Hat Display", system-ui, sans-serif; /* the name on the home page, nowhere else */
   --radius: 18px;
   --radius-sm: 10px;
   --wrap: 76rem;
@@ -204,13 +205,15 @@ h2.kicker { font: 600 .95rem/1.3 var(--font-text); letter-spacing: 0; }
 .hero-name {
   /* Sized by the screen's height as well as its width, and capped so "Inigo Papu" stays on one line:
      the name, the lead and the photo all show without scrolling on a laptop or desktop. */
-  font-size: clamp(3.4rem, min(9.6vw, 15.5vh), 8rem); font-weight: 900; letter-spacing: -0.055em; line-height: .88;
+  font-size: clamp(2.8rem, min(7.9vw, 12.8vh), 6.6rem); line-height: .98;
+  /* Shrikhand has one weight: 900 is for the typeface standing in until it arrives, and it is never thickened itself */
+  font-family: var(--font-name); font-weight: 900; font-synthesis: none; letter-spacing: 0;
   margin-top: 1.5rem;
 }
 .hero-name span { display: block; }
 .hero-name .hl { color: var(--accent); width: fit-content; }
 .hero-name .hl::after {
-  content: ""; position: absolute; left: .02em; right: .02em; bottom: -.08em; height: .075em; border-radius: 99px;
+  content: ""; position: absolute; left: .02em; right: .02em; bottom: -.04em; height: .075em; border-radius: 99px;
   background: var(--accent); transform-origin: left center;
 }
 .hero-lead { font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.5; color: var(--brand-muted); max-width: 36rem; margin-top: 2.25rem; }

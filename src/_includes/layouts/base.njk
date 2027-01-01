@@ -46,6 +46,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500..700&family=Red+Hat+Display:wght@400..900&family=Red+Hat+Text:wght@400..600&display=swap" rel="stylesheet">
+  {#- The home page's big name has its own typeface. Only the letters in the name are fetched, a few KB: change `text` with the name. #}
+  {% if page.url == '/' %}<link href="https://fonts.googleapis.com/css2?family=Shrikhand&text=Inigo%20PapuVnodh&display=swap" rel="stylesheet">{% endif %}
   <link rel="stylesheet" href="/assets/style.css">
   {% if pageCss %}<link rel="stylesheet" href="{{ pageCss }}">{% endif %}
   {% if pageCss2 %}<link rel="stylesheet" href="{{ pageCss2 }}">{% endif %}
