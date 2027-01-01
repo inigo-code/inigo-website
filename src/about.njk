@@ -17,6 +17,11 @@ description: "Inigo Papu Vinodhan, engineer turned management teacher and resear
     </div>
     <div class="about-photo-wrap">
       <img class="about-photo" src="{{ site.aboutPhoto }}" alt="{{ site.photoAlt }}" width="720" height="900" fetchpriority="high">
+      {#- The frame: a line of dots round the arch. The mask draws it up both sides at once, to meet at the top. #}
+      <svg class="about-frame" viewBox="0 0 400 500" aria-hidden="true">
+        <mask id="frame-draw" maskUnits="userSpaceOnUse" x="-40" y="-40" width="480" height="600"><g fill="none" stroke="#fff" stroke-width="16"><path pathLength="1" d="M200 522H364A58 58 0 0 0 422 464V200A222 222 0 0 0 198 -22"/><path pathLength="1" d="M200 522H36A58 58 0 0 1 -22 464V200A222 222 0 0 1 202 -22"/></g></mask>
+        <path class="about-frame-dots" mask="url(#frame-draw)" pathLength="134" d="M200 522H364A58 58 0 0 0 422 464V200A222 222 0 0 0 -22 200V464A58 58 0 0 0 36 522Z"/>
+      </svg>
     </div>
   </header>
 

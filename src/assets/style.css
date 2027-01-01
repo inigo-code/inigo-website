@@ -757,15 +757,17 @@ html.reveal-on .in.in { opacity: 1; translate: none; }
 .about-head { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
 .about-head h1 { font-size: clamp(2.35rem, 5.2vw, 4.25rem); text-wrap: balance; }
 .about-photo-wrap { position: relative; max-width: 24rem; justify-self: end; width: 100%; }
-.about-photo-wrap::before { content: ""; position: absolute; inset: 1rem 1rem -1rem -1rem; background: var(--accent); border-radius: var(--radius); }
-.about-photo { position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); background: var(--accent); }
+/* An arch, with a line of dots round it */
+.about-frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--accent); }
+.about-frame-dots { stroke-width: 5.4; stroke-linecap: round; stroke-dasharray: 0 1; }
+.about-photo { position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 50% 50% 9% 9% / 40% 40% 7.2% 7.2%; background: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {
   .reveal-on .about-head > div:first-child > * { animation: rise .8s var(--ease) both; }
   .reveal-on .about-head > div:first-child > :nth-child(2) { animation-delay: .08s; }
   .reveal-on .about-head > div:first-child > :nth-child(3) { animation-delay: .16s; }
   .reveal-on .about-head > div:first-child > :nth-child(4) { animation-delay: .24s; }
   .reveal-on .about-photo-wrap { animation: settle 1s var(--ease) .15s both; }
-  .reveal-on .about-photo-wrap::before { animation: slide 1s var(--ease) .35s both; }
+  .reveal-on #frame-draw path { stroke-dasharray: 1; animation: motif-draw 1.5s cubic-bezier(.65, 0, .35, 1) .4s both; }
   .reveal-on .about-head h1 .hl::after { animation: draw .9s var(--ease) .7s both; }
 }
 
@@ -922,8 +924,8 @@ html.reveal-on .in.in { opacity: 1; translate: none; }
   .hero-eyebrow { display: block; text-align: center; }
   .hero-name { text-align: center; }
   .hero-name .hl { margin-inline: auto; }
-  /* Stacked: the photo and the yellow plate showing on its left sit in the middle as one */
-  .about-photo-wrap { justify-self: center; left: .5rem; width: calc(100% - 1rem); max-width: 20rem; }
+  /* Stacked: the photo and its frame sit in the middle */
+  .about-photo-wrap { justify-self: center; margin-right: 0; max-width: 20rem; }
   .cv-section, .about-story, .about-teaching, .about-roles, .about-facts { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .about-trio ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .heart-band { grid-template-columns: minmax(0, 1fr); }
@@ -1723,7 +1725,7 @@ mark { background: var(--accent); color: var(--accent-ink); }
   }
   .about-head { position: relative; }
   .about-head > * { position: relative; z-index: 1; }
-  .about-photo-wrap { max-width: 17.5rem; }
+  .about-photo-wrap { max-width: 17.5rem; margin-right: 1rem; }
   :is(.page-head, .about-head, .entry-head) .lead { -webkit-hyphens: auto; hyphens: auto; }
   .page-head::after, .about-head::after, .entry-head::after {
     content: ""; position: absolute; z-index: 0; left: 50%; bottom: -1px; width: 100vw; max-width: none; height: var(--sheet); translate: -50% 0;
@@ -1873,7 +1875,7 @@ mark { background: var(--accent); color: var(--accent-ink); }
     .cv-nav { top: calc(1.25rem + var(--bar)); margin-inline: 0; padding-inline: .5rem; border: 0; border-radius: 999px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--panel-edge), 0 14px 30px -20px rgb(13 42 28 / .5); }
     .cv-nav li a, .cv-nav li a[aria-current] { padding: .55rem .9rem; margin-block: .4rem; border: 0; border-radius: 999px; }
     .cv-nav li a[aria-current] { background: var(--accent); color: var(--accent-ink); }
-    .about-photo-wrap { max-width: 15rem; }
+    .about-photo-wrap { max-width: 15rem; margin-right: 0; }
     .hero-grid { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
     .hero-name { text-align: left; font-size: clamp(2.7rem, 12.4vw, 6rem); }
     .hero-name .hl { margin-inline: 0; }
