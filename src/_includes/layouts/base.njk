@@ -57,7 +57,9 @@
   {% if layout == 'layouts/entry.njk' and (image or figure) %}<link rel="expect" href="#entry-media" blocking="render">{% endif %}
   {% if pageScript %}<script type="module" src="{{ pageScript }}"></script>{% endif %}
   <script src="/assets/fx.js" defer></script>
-  <script type="module" src="/assets/dots.js"></script>
+  {#- Where dots can be drawn, the line drawings they replace are never shown, not even for a moment before they start. #}
+  <script>if ("WebGLRenderingContext" in window && "noModule" in HTMLScriptElement.prototype) document.documentElement.classList.add("dots-on");</script>
+  <script type="module" src="/assets/dots.js" onerror="document.documentElement.classList.remove('dots-on')"></script>
   <script src="/assets/search.js" defer></script>
   {% if layout == 'layouts/entry.njk' %}<script src="/assets/marker.js" defer></script>{% endif %}
   <script>document.documentElement.classList.add("js"); if (document.referrer.startsWith(location.origin + "/") && performance.getEntriesByType("navigation")[0]?.type !== "reload") document.documentElement.classList.add("been-here"); if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(() => document.documentElement.classList.add("reveal-on"));</script>

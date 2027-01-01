@@ -1,8 +1,11 @@
 // Dot sculptures: thousands of small dots that gather into a 3D shape.
 // Home page: a book, a bell surface and a tree, taking turns (.hero, with its three tabs and a pause button).
 // Other pages: one shape beside the title (.head-motif). data-dots names it; without a name, the page's own line
-// drawing is traced in dots. The line drawing stays for browsers without WebGL or scripts.
+// drawing is traced in dots.
+// The line drawings are what browsers without WebGL or scripts show. base.njk hides them from the first paint with the
+// class "dots-on", so they never flash up before the dots; `plain` brings them back if dots can't be drawn.
 // Shapes sit in a box of about -1…1, y up. Each dot is [x, y, z, heat, size]: heat 0 is pale green, 1 is yellow.
+const plain = () => document.documentElement.classList.remove("dots-on");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const TAU = Math.PI * 2;
 let seed = 1;
@@ -259,7 +262,7 @@ const sculpture = (canvas, space, sets, { tilt, count, sway, pointerArea }) => {
   new ResizeObserver(() => { size(); wake(); }).observe(canvas); new ResizeObserver(() => { size(); wake(); }).observe(space);
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; last = 0; if (seen) wake(); }).observe(canvas);
   calm.addEventListener("change", wake);
-  canvas.addEventListener("webglcontextlost", () => { canvas.hidden = true; canvas.parentElement.classList.remove("has-dots"); });
+  canvas.addEventListener("webglcontextlost", () => { canvas.hidden = true; canvas.parentElement.classList.remove("has-dots"); plain(); });
   if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
     pointerArea.addEventListener("pointermove", (e) => {
       if (calm.matches || e.pointerType !== "mouse") return;
@@ -297,7 +300,7 @@ if (hero) {
     if (calm.matches) set(false);
     play.hidden = calm.matches;
     go(0);
-  }
+  } else plain();
 }
 
 // Every other page: one shape beside the title, which gathers once and then only turns with the pointer
@@ -308,6 +311,6 @@ if (head) {
     const canvas = Object.assign(document.createElement("canvas"), { className: "head-dots" }); canvas.setAttribute("aria-hidden", "true");
     head.append(canvas);
     const art = sculpture(canvas, head, [() => (shapes[name] ? shapes[name](count) : trace(svg, count))], { tilt: [TILT[name] ?? .08], count, sway: false, pointerArea: head.parentElement });
-    if (art) { head.classList.add("has-dots"); art.show(0); } else canvas.remove();
+    if (art) { head.classList.add("has-dots"); art.show(0); } else { canvas.remove(); plain(); }
   }
 }
