@@ -220,9 +220,9 @@ h2.kicker { font: 600 .95rem/1.3 var(--font-text); letter-spacing: 0; }
 .hero-portrait img { position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); background: var(--accent); }
 .seal { position: absolute; left: -3.5rem; bottom: 3.5rem; width: 8.5rem; height: 8.5rem; }
 .seal circle { fill: var(--brand-bg); stroke: var(--accent); stroke-width: 2; }
-.seal text { fill: var(--brand-ink); font: 700 10.4px var(--font-display); letter-spacing: 1.6px; }
-.seal-heart { fill: var(--accent); }
-.seal-ring, .seal text, .seal-heart { transform-origin: 60px 60px; }
+.seal text { fill: var(--brand-ink); font: 700 12px var(--font-display); letter-spacing: 1.9px; }
+.seal-heart, .seal-star { fill: var(--accent); }
+.seal-ring, .seal text, .seal-star, .seal-heart { transform-origin: 60px 60px; }
 .hero-press { margin-top: clamp(3.5rem, 8vw, 6rem); }
 .hero-press a {
   display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 2rem;
@@ -1441,7 +1441,7 @@ html:not(.js) .list-tools, html:not(.js) .essays-head { display: none; }
     .hero-portrait img { animation: photo-lift .85s var(--ease) .25s backwards, photo-shadow .5s ease 1.1s backwards; }
 
     .seal { animation: stamp .42s linear .85s both; }
-    .seal text { animation: ring-settle 1.3s var(--ease) .85s both; }
+    .seal text, .seal-star { animation: ring-settle 1.3s var(--ease) .85s both; }
     .seal-heart { animation: heart-beat .5s ease-in-out 1.2s both; }
 
     .hero-press a > * { animation: rise .55s var(--ease) both; }
