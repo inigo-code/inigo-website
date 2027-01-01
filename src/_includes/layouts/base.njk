@@ -40,6 +40,8 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#0d2a1c" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#071a10" media="(prefers-color-scheme: dark)">
+  {#- Light or dark, if the reader has chosen one (the switch is in the footer): set before anything is painted. #}
+  <script>try { const look = localStorage.getItem("look"); if (look === "light" || look === "dark") { document.documentElement.dataset.look = look; document.querySelectorAll('meta[name="theme-color"]').forEach((m) => (m.content = look === "dark" ? "#071a10" : "#0d2a1c")); } } catch {}</script>
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
   <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
@@ -55,6 +57,9 @@
   {% if layout == 'layouts/entry.njk' and (image or figure) %}<link rel="expect" href="#entry-media" blocking="render">{% endif %}
   {% if pageScript %}<script type="module" src="{{ pageScript }}"></script>{% endif %}
   <script src="/assets/fx.js" defer></script>
+  <script type="module" src="/assets/dots.js"></script>
+  <script src="/assets/search.js" defer></script>
+  {% if layout == 'layouts/entry.njk' %}<script src="/assets/marker.js" defer></script>{% endif %}
   <script>document.documentElement.classList.add("js"); if (document.referrer.startsWith(location.origin + "/") && performance.getEntriesByType("navigation")[0]?.type !== "reload") document.documentElement.classList.add("been-here"); if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(() => document.documentElement.classList.add("reveal-on"));</script>
   <script>
     // Between a list and one of its pages, the card's picture travels into the page it opens, and back again.
@@ -110,6 +115,7 @@
           <a href="{{ item[0] }}"{% if (item[0] == "/" and page.url == "/") or (item[0] != "/" and page.url.startsWith(item[0])) or (item[0] == "/resources/" and page.url.startsWith("/tools/")) %} aria-current="page"{% endif %}>{{ item[1] }}</a>
         {% endfor %}
       </nav>
+      <button type="button" class="search-open" aria-haspopup="dialog" aria-label="Search the site"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><kbd aria-hidden="true">Ctrl K</kbd></button>
     </div>
   </header>
 
@@ -150,10 +156,29 @@
         </ul>
       </div>
     </div>
-    <div class="wrap footer-base muted">© {{ build.year }} {{ site.fullName }}</div>
+    <div class="wrap footer-base muted">
+      <span>© {{ build.year }} {{ site.fullName }}</span>
+      <fieldset class="look">
+        <legend>Look</legend>
+        <span class="look-row"><label><input type="radio" name="look" value="auto" checked><span>Auto</span></label><label><input type="radio" name="look" value="light"><span>Light</span></label><label><input type="radio" name="look" value="dark"><span>Dark</span></label></span>
+      </fieldset>
+    </div>
   </footer>
 
   <a class="to-top" href="#main" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+
+  <dialog class="search" aria-label="Search the site">
+    <form class="search-bar" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input type="search" aria-label="Search notes, tools, articles and papers" placeholder="Search notes, tools, papers" autocomplete="off" spellcheck="false" enterkeyhint="go" autofocus>
+      <button type="button" class="search-close">Close</button>
+    </form>
+    <div class="search-body">
+      <p class="search-label" hidden></p>
+      <ul class="search-list"></ul>
+    </div>
+    <p class="sr-only search-status" role="status"></p>
+  </dialog>
 
   <dialog class="lightbox" aria-label="Photo viewer">
     <div class="lb-bar">
@@ -211,7 +236,7 @@
       const io = new IntersectionObserver((entries) => {
         entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
       }, { rootMargin: "0px 0px -8% 0px" });
-      document.querySelectorAll(".reveal, .clipping, .rail-item, .role-list li, .course-rows li").forEach((el) => io.observe(el));
+      document.querySelectorAll(".reveal, .clipping, .rail-item, .bento > li, .course-rows li").forEach((el) => io.observe(el));
       const groups = ".cards > li, .note-grid > li, .article-grid > *, .scan-grid > li, .pub-cites > li, .talk-cards > li, .stage-talks > li, .principles > li, .about-trio li, .heart-apps > li, .facts-grid > div, .campaign-grid > li, .big-stats-row > li, .contact-grid > section, .entry-list > li, .timeline > li";
       const blocks = ".section-head, .about-story, .about-stage, .about-teaching, .about-facts, .about-photo-row, .heart-intro, .contact-map, .contact-invite, .tool-feature, .article-lead, .wide-photo, .photo-pair, .cv-block, .scans, .notes-section > .section-head";
       document.querySelectorAll(groups + ", " + blocks).forEach((el) => {

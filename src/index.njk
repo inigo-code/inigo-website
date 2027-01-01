@@ -2,17 +2,17 @@
 layout: layouts/base.njk
 ---
 {% from "icons.njk" import icon %}
-<div class="lab-strip">
-  <div class="wrap lab-strip-inner">
-    <span class="lab-new"><svg class="lab-new-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C8.6 4.6 11.4 7.4 16 8 11.4 8.6 8.6 11.4 8 16 7.4 11.4 4.6 8.6 0 8 4.6 7.4 7.4 4.6 8 0Z"/></svg>New</span>
-    <span class="lab-strip-text"><span class="lab-strip-long">Free step-by-step tools for Operations Research and for Business Mathematics and Statistics</span><span class="lab-strip-mid">Free step-by-step tools</span><span class="lab-strip-short">Free tools</span></span>
-    <span class="lab-strip-links"><a class="lab-chip" href="/tools/or/"><svg class="lab-chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.3 8.3l4.4 7.5M17.7 8.3l-4.4 7.5"/></svg>{{ orlab.name }}<span class="lab-chip-arrow" aria-hidden="true">→</span></a><a class="lab-chip" href="/tools/stats/"><svg class="lab-chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20.5h18"/><rect x="4.5" y="12" width="3.5" height="8.5" rx=".5"/><rect x="10.25" y="5" width="3.5" height="15.5" rx=".5"/><rect x="16" y="9" width="3.5" height="11.5" rx=".5"/></svg>{{ statlab.name }}<span class="lab-chip-arrow" aria-hidden="true">→</span></a></span>
-  </div>
-</div>
-<section class="hero">
+<section class="hero playing" data-dots="book bell tree">
+  <canvas class="hero-dots" aria-hidden="true"></canvas>
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <p class="hero-eyebrow"><span>{{ site.role }} of <span class="nowrap">{{ site.subject }}</span>, <span class="nowrap">St. Joseph's College</span></span></p>
+      <div class="hero-who">
+        <div class="medal">
+          <img src="/assets/inigo-round.webp" alt="{{ site.photoAlt }}" width="560" height="560" fetchpriority="high">
+          <svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="seal-path" d="M60 109.3 a49.3 49.3 0 1 1 0 -98.6 a49.3 49.3 0 1 1 0 98.6"/></defs><text text-anchor="middle"><textPath href="#seal-path" startOffset="50.3%">TEACH · RESEARCH · SERVE</textPath></text><path class="seal-star" transform="translate(0 2.4)" d="M60 106.4 L61.7 111 L66.3 112.7 L61.7 114.4 L60 119 L58.3 114.4 L53.7 112.7 L58.3 111 Z"/></svg>
+        </div>
+        <p class="hero-eyebrow">{{ site.role }} of <span class="nowrap">{{ site.subject }}</span><br>St. Joseph's College, Tiruchirappalli</p>
+      </div>
       <h1 class="hero-name"><span>Inigo Papu</span> <span class="hl">Vinodhan</span></h1>
       <script>
         // Before the first paint, the name is split into letters so they can rise one after another (style.css).
@@ -40,50 +40,86 @@ layout: layouts/base.njk
         <a class="button ghost" href="/resources/">Student resources</a>
       </p>
     </div>
-    <div class="hero-portrait">
-      <img src="{{ site.photo }}" alt="{{ site.photoAlt }}" width="720" height="900" fetchpriority="high">
-      <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
-        <defs><path id="seal-path" d="M60 105.3 a45.3 45.3 0 1 1 0 -90.6 a45.3 45.3 0 1 1 0 90.6"/></defs>
-        <circle cx="60" cy="60" r="58"/>
-        <g class="seal-ring"><text text-anchor="middle"><textPath href="#seal-path" startOffset="50.3%">TEACH · RESEARCH · SERVE</textPath></text><path class="seal-star" d="M60 99.5 L61.8 104.5 L66.8 106.3 L61.8 108.1 L60 113.1 L58.2 108.1 L53.2 106.3 L58.2 104.5 Z"/></g>
-        <path class="seal-heart" d="M60 74 C44 63 46 49 54 49 C57 49 59 51 60 53 C61 51 63 49 66 49 C74 49 76 63 60 74 Z"/>
-      </svg>
-    </div>
+    <div class="hero-space" aria-hidden="true">{% include "motifs/book.svg" %}</div>
+  </div>
+  <div class="wrap hero-tabs" role="group" aria-label="What I do, drawn in dots">
+    <button type="button" class="hero-tab" aria-pressed="true"><span class="hero-tab-bar"></span><span class="hero-tab-word">Teach</span><span class="hero-tab-text">An open book, and a network's shortest path from my operations research class.</span></button>
+    <button type="button" class="hero-tab" aria-pressed="false"><span class="hero-tab-bar"></span><span class="hero-tab-word">Research</span><span class="hero-tab-text">A bell curve in 3D: how people's answers gather around an average.</span></button>
+    <button type="button" class="hero-tab" aria-pressed="false"><span class="hero-tab-bar"></span><span class="hero-tab-word">Serve</span><span class="hero-tab-text">A tree with a heart, for seventeen years of TOSS in Tiruchirappalli.</span></button>
+    <button type="button" class="hero-play" aria-label="Pause the moving dots"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="is-pause" d="M3.5 2.5h3v11h-3zM9.500 2.5h3v11h-3z"/><path class="is-play" d="M4.500 2.300 13 8l-8.500 5.700z"/></svg></button>
   </div>
   <script>
     // The hero's entrance waits for its typeface and photo, so neither arrives halfway through it: 0.7 s at most.
     (() => {
-      const ready = [document.fonts.load('900 1em "Shrikhand"', "Inigo Papu Vinodhan"), document.fonts.load('400 1em "Red Hat Text"'), document.querySelector(".hero-portrait img").decode()];
+      const ready = [document.fonts.load('900 1em "Shrikhand"', "Inigo Papu Vinodhan"), document.fonts.load('400 1em "Red Hat Text"'), document.querySelector(".medal img").decode()];
       Promise.race([Promise.allSettled(ready), new Promise((r) => setTimeout(r, 700))])
         .then(() => requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add("hero-ready"))));
     })();
   </script>
-  <div class="wrap hero-press">
+</section>
+
+<section class="roles sheet" aria-label="What I do">
+  <div class="wrap press-line">
     <a href="/press/">
-      <span class="hero-press-label">In the news</span>
+      <span class="press-line-label">In the news</span>
       {% for o in coverage.outlets %}<span class="masthead">{{ o }}</span>{% endfor %}
-      <span class="hero-press-count">Reports from 2013 to 2026 →</span>
+      <span class="press-line-count">Reports from 2013 to 2026 →</span>
     </a>
   </div>
+  <ul class="wrap bento">
+    {% set t = site.roles[0] %}{% set papers = 0 %}{% for a in cv.teaching %}{% set papers = papers + a.courses.length %}{% endfor %}
+    <li class="bento-teach"><a href="{{ t.href }}">
+      <span class="bento-dots is-bars" aria-hidden="true"></span><span class="bento-word">{{ t.word }}</span>
+      <span class="bento-text">{{ t.text }}</span>
+      <span class="bento-facts"><span><b>{{ papers }}</b> papers taught</span><span><b>{{ collections.resources.length }}</b> study notes</span><span><b>{{ collections.articles.length }}</b> essays</span></span>
+      <span class="bento-cta">{{ t.cta }} <span aria-hidden="true">→</span></span>
+    </a></li>
+    {% set r = site.roles[1] %}
+    <li class="bento-research"><a href="{{ r.href }}">
+      <span class="bento-dots is-bell" aria-hidden="true"></span>
+      <span class="bento-word">{{ r.word }}</span>
+      <span class="bento-text">{{ r.text }}</span>
+      <span class="bento-cta">{{ r.cta }} <span aria-hidden="true">→</span></span>
+    </a></li>
+    {% set v = site.roles[2] %}
+    <li class="bento-serve"><a href="{{ v.href }}">
+      <img src="/assets/community/tree-plantation-2025.webp" alt="" loading="lazy">
+      <span class="bento-word">{{ v.word }}</span>
+      <span class="bento-text">{{ v.text }}</span>
+      <span class="bento-cta">{{ v.cta }} <span aria-hidden="true">→</span></span>
+    </a></li>
+    <li class="bento-small"><a href="/tools/or/">
+      <span class="bento-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.3 8.3l4.4 7.5M17.7 8.3l-4.4 7.5"/></svg></span>
+      <span class="bento-name">{{ orlab.name }}</span>
+      <span class="bento-text">Free tools that work through Operations Research problems step by step.</span>
+      <span class="bento-cta">Open the lab <span aria-hidden="true">→</span></span>
+    </a></li>
+    <li class="bento-small"><a href="/tools/stats/">
+      <span class="bento-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20.5h18"/><rect x="4.5" y="12" width="3.5" height="8.5" rx=".5"/><rect x="10.25" y="5" width="3.5" height="15.5" rx=".5"/><rect x="16" y="9" width="3.5" height="11.5" rx=".5"/></svg></span>
+      <span class="bento-name">{{ statlab.name }}</span>
+      <span class="bento-text">Free tools for Business Mathematics and Statistics, with every step shown.</span>
+      <span class="bento-cta">Open the lab <span aria-hidden="true">→</span></span>
+    </a></li>
+    <li class="bento-small"><a href="{{ site.heartApps.url }}" rel="noopener">
+      <span class="bento-apps" aria-hidden="true">{% for app in site.heartApps.apps.slice(0, 4) %}<img src="{{ app.icon }}" alt="" width="44" height="44" loading="lazy">{% endfor %}</span>
+      <span class="bento-name">{{ site.heartApps.name }}</span>
+      <span class="bento-text">{{ site.heartApps.line }}, for phones and computers, with no ads and no tracking.</span>
+      <span class="bento-cta">See the apps <span aria-hidden="true">↗</span></span>
+    </a></li>
+  </ul>
 </section>
 
-<section class="roles" aria-labelledby="roles-title">
+<section class="lesson" aria-labelledby="lesson-title">
   <div class="wrap">
-    <h2 id="roles-title" class="kicker">What I do</h2>
-    <ul class="role-list">
-      {% for r in site.roles %}
-        <li>
-          <a href="{{ r.href }}">
-            <span class="role-word">{{ r.word }}</span>
-            <span class="role-text">{{ r.text }}</span>
-            <span class="role-cta">{{ r.cta }} <span aria-hidden="true">→</span></span>
-          </a>
-        </li>
-      {% endfor %}
-    </ul>
+    <div class="lesson-head reveal">
+      <p class="kicker">Try a lesson</p>
+      <h2 id="lesson-title">When does a bag maker <span class="hl">break even</span>?</h2>
+      <p class="lesson-text">A small unit in Tiruchirappalli makes school bags. Move the price, the costs or the sales, and see when it starts to earn. <a class="more" href="/resources/break-even-analysis/">Read the full note →</a></p>
+    </div>
+    {% include "break-even-live.njk" %}
   </div>
 </section>
-
+<script type="module" src="/assets/break-even.js"></script>
 <section class="toss" aria-labelledby="toss-title">
   <div class="wrap">
     <div class="toss-head reveal">

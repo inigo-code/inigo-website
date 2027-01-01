@@ -1,0 +1,15 @@
+<div class="be-live" data-break-even>
+<div class="be-left"><div class="be-chart">{% include "figures/break-even.svg" %}</div>
+<ul class="be-key"><li><i class="k-sales"></i>Sales</li><li><i class="k-cost"></i>Total cost</li><li><i class="k-fixed"></i>Fixed cost</li><li><i class="k-profit"></i>Profit</li></ul></div>
+<div class="be-side">
+<div class="be-answer"><p class="be-big"><span data-bep>1,000</span> <span class="be-unit">bags a month to break even</span></p><p class="be-line" data-line>At 1,500 bags you make a profit of ₹1,00,000.</p></div>
+<div class="be-controls">
+<label class="be-row"><span>Price of a bag</span><output data-for="price">₹500</output><input type="range" name="price" min="200" max="800" step="10" value="500" style="--p:50%"></label>
+<label class="be-row"><span>Cost of making one</span><output data-for="variable">₹300</output><input type="range" name="variable" min="100" max="600" step="10" value="300" style="--p:40%"></label>
+<label class="be-row"><span>Fixed cost a month</span><output data-for="fixed">₹2,00,000</output><input type="range" name="fixed" min="50000" max="400000" step="10000" value="200000" style="--p:42.857%"></label>
+<label class="be-row"><span>Bags sold a month</span><output data-for="sales">1,500</output><input type="range" name="sales" min="0" max="2000" step="50" value="1500" style="--p:75%"></label>
+</div>
+<button type="button" class="be-reset" hidden>Back to the example</button>
+</div>
+<p class="sr-only" role="status"></p>
+</div>

@@ -1,10 +1,8 @@
-// The motion layer, kept quiet: a portrait that turns slightly toward the pointer, letters that flip up once at the foot of the page,
-// and figures that count up. Nothing here runs when the visitor asks for reduced motion, and the page reads
+// The motion layer, kept quiet: letters that flip up once at the foot of the page, and figures that count up.
+// (The dot sculptures are in dots.js.) Nothing here runs when the visitor asks for reduced motion, and the page reads
 // the same without it.
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const clamp = (v) => Math.max(-1, Math.min(1, v));
 
   // Split a heading into words and letters that can flip up one after another.
   // Screen readers get the plain text once; the pieces are hidden from them.
@@ -77,26 +75,4 @@
   addEventListener("beforeprint", () => document.querySelectorAll("[data-count]").forEach((el) => {
     seen.unobserve(el); el.textContent = el.dataset.count + (el.dataset.tail || "");
   }));
-
-  if (!fine) return; // the portrait follows a mouse pointer only
-
-  // Smoothly follow the pointer over an area, writing -1…1 into two CSS variables on a target.
-  const follow = (area, target, xVar, yVar) => {
-    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
-    const step = () => {
-      x += (tx - x) * 0.09; y += (ty - y) * 0.09;
-      target.style.setProperty(xVar, x.toFixed(3)); target.style.setProperty(yVar, y.toFixed(3));
-      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.002 ? requestAnimationFrame(step) : 0;
-    };
-    area.addEventListener("pointermove", (e) => {
-      const r = target.getBoundingClientRect();
-      tx = clamp((e.clientX - (r.left + r.width / 2)) / (innerWidth / 2));
-      ty = clamp((e.clientY - (r.top + r.height / 2)) / (innerHeight / 2));
-      if (!raf) raf = requestAnimationFrame(step);
-    });
-    area.addEventListener("pointerleave", () => { tx = ty = 0; if (!raf) raf = requestAnimationFrame(step); });
-  };
-  const hero = document.querySelector(".hero"), portrait = document.querySelector(".hero-portrait");
-  if (hero && portrait) follow(hero, portrait, "--px", "--py");
-
 })();

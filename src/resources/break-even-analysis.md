@@ -6,6 +6,7 @@ date: 2026-11-11
 course: "managerial-economics"
 figure: "break-even"
 kind: "Notes"
+pageScript: /assets/break-even.js
 keywords: ["break-even analysis", "break-even point formula", "contribution margin", "P/V ratio", "margin of safety", "cost-volume-profit analysis", "managerial economics"]
 takeaways:
   - "**Contribution** per unit = selling price − variable cost per unit. It first covers fixed cost, then becomes profit."
@@ -85,7 +86,11 @@ The figure above is drawn to scale from these numbers.
 | Variable cost per unit rises | Rises (contribution per unit falls) |
 | Sales volume rises | No change; margin of safety rises |
 
-Try it with the example: if rent goes up so that fixed cost becomes ₹2,40,000, break-even rises to 1,200 bags. If the price rises to ₹550, contribution becomes ₹250 and break-even falls to 800 bags.
+Move the sliders, or drag across the chart, to see each of these happen to the bag unit.
+
+{% include "break-even-live.njk" %}
+
+Two to try: if rent goes up so that fixed cost becomes ₹2,40,000, break-even rises to 1,200 bags. If the price rises to ₹550, contribution becomes ₹250 and break-even falls to 800 bags.
 
 ## Uses and limitations
 

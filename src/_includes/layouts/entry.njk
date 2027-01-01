@@ -23,7 +23,7 @@ layout: layouts/base.njk
       </p>
     {% endif %}
     {% set motif = { "Articles": "book", "Resources": "notes", "Blog": "bubble" }[section.label] or "book" %}
-    <span class="head-motif">{% include "motifs/" + motif + ".svg" %}</span>
+    <span class="head-motif"{% if motif == "book" %} data-dots="book"{% endif %}>{% include "motifs/" + motif + ".svg" %}</span>
   </header>
   {% if image or figure %}
   <div class="entry-media" id="entry-media">{% set d = { image: image, imageAlt: imageAlt, imageW: imageW, imageH: imageH, figure: figure } %}{% set decor = false %}{% include "media.njk" %}</div>
