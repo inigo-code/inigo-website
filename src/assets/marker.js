@@ -33,13 +33,13 @@
   const wipe = (m) => document.querySelectorAll(`.my-mark[data-s="${m.s}"]`).forEach((el) => { const p = el.parentNode; el.replaceWith(...el.childNodes); p.normalize(); });
 
   // Marks made before a note was edited are looked for again; one whose words are gone is left out, not lost.
-  const { text } = read(), lost = [];
+  const { text } = read(), lost = [], plain = text.replaceAll("’", "'"); // either apostrophe will do
   marks = marks.filter((m) => {
     if (!m || typeof m.t !== "string") return false;
     if (text.slice(m.s, m.s + m.t.length) === m.t) return true;
-    const i = text.indexOf(m.t);
+    const i = plain.indexOf(m.t.replaceAll("’", "'"));
     if (i < 0) { lost.push(m); return false; }
-    m.s = i; return true;
+    m.s = i; m.t = text.slice(i, i + m.t.length); return true;
   });
   marks.forEach((m) => paint(m));
 

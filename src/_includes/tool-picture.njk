@@ -1,0 +1,40 @@
+{#- A small drawing for each lab tool, chosen by `slug`. Classes: .d a line that draws itself on hover, .y yellow, .p paper, .k solid. -#}
+<span class="tool-pic" aria-hidden="true"><svg viewBox="0 0 120 72" focusable="false">
+{%- if slug == "lpp" -%}
+<path class="y n" d="M18 60V26L46 34 72 60Z"/><path class="a" d="M18 8V60H106"/><path class="d" d="M18 26 100 49.4" pathLength="1"/><path class="d" d="M24 12 72 60" pathLength="1"/><circle class="k" cx="46" cy="34" r="3.8"/>
+{%- elif slug == "transportation" -%}
+<path class="m" d="M27 21 91 57M27 51 91 15"/><path class="d" d="M27 21 91 15" pathLength="1"/><path class="d" d="M27 21 91 36" pathLength="1"/><path class="d" d="M27 51 91 36" pathLength="1"/><path class="d" d="M27 51 91 57" pathLength="1"/><rect class="y" x="16" y="13" width="16" height="16" rx="2.5"/><rect class="y" x="16" y="43" width="16" height="16" rx="2.5"/><circle class="p" cx="95" cy="15" r="7"/><circle class="p" cx="95" cy="36" r="7"/><circle class="p" cx="95" cy="57" r="7"/>
+{%- elif slug == "assignment" -%}
+<rect class="p" x="33" y="9" width="18" height="18" rx="1.5"/><rect class="y" x="51" y="9" width="18" height="18" rx="1.5"/><rect class="p" x="69" y="9" width="18" height="18" rx="1.5"/><rect class="y" x="33" y="27" width="18" height="18" rx="1.5"/><rect class="p" x="51" y="27" width="18" height="18" rx="1.5"/><rect class="p" x="69" y="27" width="18" height="18" rx="1.5"/><rect class="p" x="33" y="45" width="18" height="18" rx="1.5"/><rect class="p" x="51" y="45" width="18" height="18" rx="1.5"/><rect class="y" x="69" y="45" width="18" height="18" rx="1.5"/><circle class="k" cx="60" cy="18" r="2.6"/><circle class="k" cx="42" cy="36" r="2.6"/><circle class="k" cx="78" cy="54" r="2.6"/>
+{%- elif slug == "queuing" -%}
+<circle class="p" cx="16" cy="36" r="7.5"/><circle class="p" cx="36" cy="36" r="7.5"/><circle class="p" cx="56" cy="36" r="7.5"/><path class="d" d="M68 36H80M76 32l4 4-4 4" pathLength="1"/><rect class="y" x="86" y="23" width="24" height="26" rx="4"/><circle class="k" cx="98" cy="36" r="4"/>
+{%- elif slug == "monte-carlo" -%}
+<g transform="rotate(-9 42 38)"><rect class="p" x="26" y="22" width="32" height="32" rx="7"/><circle class="k" cx="35" cy="31" r="2.6"/><circle class="k" cx="49" cy="45" r="2.6"/><circle class="k" cx="42" cy="38" r="2.6"/></g><g transform="rotate(10 80 36)"><rect class="y" x="64" y="20" width="32" height="32" rx="7"/><circle class="k" cx="72" cy="28" r="2.6"/><circle class="k" cx="72" cy="36" r="2.6"/><circle class="k" cx="72" cy="44" r="2.6"/><circle class="k" cx="88" cy="28" r="2.6"/><circle class="k" cx="88" cy="36" r="2.6"/><circle class="k" cx="88" cy="44" r="2.6"/></g>
+{%- elif slug == "games" -%}
+<rect class="p" x="28" y="10" width="32" height="26" rx="3"/><rect class="y" x="60" y="10" width="32" height="26" rx="3"/><rect class="p" x="28" y="36" width="32" height="26" rx="3"/><rect class="p" x="60" y="36" width="32" height="26" rx="3"/><path class="a" d="M38 23h12"/><circle class="o" cx="76" cy="23" r="6"/><path class="a" d="M44 43v12M38 49h12"/><path class="a" d="M70 49h12"/>
+{%- elif slug == "network" -%}
+<path class="w" d="M18 36 52 15M52 15 102 36"/><path class="d" d="M18 36 52 57 102 36" pathLength="1"/><path class="d" d="M18 36 52 15 102 36" pathLength="1"/><path class="s" d="M52 22V50"/><circle class="y" cx="18" cy="36" r="7.5"/><circle class="y" cx="52" cy="15" r="7.5"/><circle class="p" cx="52" cy="57" r="7.5"/><circle class="y" cx="102" cy="36" r="7.5"/>
+{%- elif slug == "matrices" -%}
+<path class="d" d="M42 9H33V63H42" pathLength="1"/><path class="d" d="M78 9H87V63H78" pathLength="1"/><circle class="y" cx="46" cy="20" r="5"/><circle class="k" cx="46" cy="36" r="3.2"/><circle class="k" cx="46" cy="52" r="3.2"/><circle class="k" cx="60" cy="20" r="3.2"/><circle class="y" cx="60" cy="36" r="5"/><circle class="k" cx="60" cy="52" r="3.2"/><circle class="k" cx="74" cy="20" r="3.2"/><circle class="k" cx="74" cy="36" r="3.2"/><circle class="y" cx="74" cy="52" r="5"/>
+{%- elif slug == "cramer" -%}
+<path class="d" d="M30 36H90" pathLength="1"/><path class="a" d="M43 8v21"/><path class="a" d="M43 43v21"/><path class="a" d="M77 8v21"/><path class="a" d="M77 43v21"/><rect class="y" x="47.5" y="9" width="11" height="19" rx="3"/><circle class="k" cx="53" cy="14" r="2.6"/><circle class="k" cx="53" cy="23" r="2.6"/><circle class="k" cx="53" cy="49" r="2.6"/><circle class="k" cx="53" cy="58" r="2.6"/><circle class="k" cx="67" cy="14" r="2.6"/><circle class="k" cx="67" cy="23" r="2.6"/><circle class="k" cx="67" cy="49" r="2.6"/><circle class="k" cx="67" cy="58" r="2.6"/>
+{%- elif slug == "percentages" -%}
+<circle class="p" cx="60" cy="36" r="25"/><path class="y" d="M60 36V11A25 25 0 0 1 81.65 48.5Z"/><path class="a" d="M60 36 38.35 48.5"/>
+{%- elif slug == "interest" -%}
+<path class="a" d="M16 60H104"/><rect class="y" x="22" y="30" width="14" height="4" rx="1.5"/><rect class="p" x="22" y="34" width="14" height="26" rx="1.5"/><rect class="y" x="42" y="25" width="14" height="9" rx="1.5"/><rect class="p" x="42" y="34" width="14" height="26" rx="1.5"/><rect class="y" x="62" y="18" width="14" height="16" rx="1.5"/><rect class="p" x="62" y="34" width="14" height="26" rx="1.5"/><rect class="y" x="82" y="9" width="14" height="25" rx="1.5"/><rect class="p" x="82" y="34" width="14" height="26" rx="1.5"/>
+{%- elif slug == "speed-work" -%}
+<path class="a" d="M14 24h20M8 36h20M14 48h20"/><circle class="p" cx="68" cy="36" r="25"/><path class="y" d="M68 36V11A25 25 0 0 1 93 36Z"/><path class="d" d="M68 36V19" pathLength="1"/><path class="d" d="M68 36H82" pathLength="1"/><circle class="k" cx="68" cy="36" r="2.8"/>
+{%- elif slug == "probability" -%}
+<path class="d" d="M18 36 54 54M54 18 92 9M54 54 92 45M54 54 92 63" pathLength="1"/><path class="d" d="M18 36 54 18 92 27" pathLength="1"/><circle class="k" cx="18" cy="36" r="4"/><circle class="y" cx="54" cy="18" r="5.5"/><circle class="p" cx="54" cy="54" r="5.5"/><circle class="p" cx="96" cy="9" r="5"/><circle class="y" cx="96" cy="27" r="5"/><circle class="p" cx="96" cy="45" r="5"/><circle class="p" cx="96" cy="63" r="5"/>
+{%- elif slug == "averages" -%}
+<rect class="p" x="25" y="48" width="14" height="12" rx="1"/><rect class="p" x="39" y="33" width="14" height="27" rx="1"/><rect class="y" x="53" y="18" width="14" height="42" rx="1"/><rect class="p" x="67" y="33" width="14" height="27" rx="1"/><rect class="p" x="81" y="48" width="14" height="12" rx="1"/><path class="a" d="M16 60H104"/><path class="s" d="M60 8V60"/>
+{%- elif slug == "correlation" -%}
+<ellipse class="y n" cx="61" cy="34" rx="40" ry="13" transform="rotate(-29 61 34)"/><path class="a" d="M18 8V60H106"/><circle class="k" cx="33" cy="50" r="3"/><circle class="k" cx="41" cy="41" r="3"/><circle class="k" cx="50" cy="44" r="3"/><circle class="k" cx="56" cy="33" r="3"/><circle class="k" cx="66" cy="35" r="3"/><circle class="k" cx="72" cy="24" r="3"/><circle class="k" cx="81" cy="27" r="3"/><circle class="k" cx="88" cy="17" r="3"/>
+{%- elif slug == "regression" -%}
+<path class="a" d="M18 8V60H106"/><path class="m" d="M33 42V51.0M50 50V41.6M66 23V32.7M84 31V22.8"/><path class="d" d="M24 56 98 15" pathLength="1"/><circle class="y" cx="33" cy="42" r="3.6"/><circle class="y" cx="50" cy="50" r="3.6"/><circle class="y" cx="66" cy="23" r="3.6"/><circle class="y" cx="84" cy="31" r="3.6"/>
+{%- elif slug == "time-series" -%}
+<path class="a" d="M18 8V60H106"/><path class="w" d="M24 53C48 46 72 34 102 18"/><path class="d" d="M24 50 34 56 44 38 54 49 64 30 74 40 84 20 94 31 102 12" pathLength="1"/>
+{%- elif slug == "index-numbers" -%}
+<path class="a" d="M16 60H104"/><rect class="p" x="32" y="31" width="20" height="29" rx="2"/><rect class="y" x="68" y="14" width="20" height="46" rx="2"/><path class="s" d="M24 31H100"/><path class="a" d="M78 27V19M74.5 22.5 78 19 81.5 22.5"/>
+{%- endif -%}
+</svg></span>

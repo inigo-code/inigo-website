@@ -10,7 +10,7 @@
     { "no": "V", "name": "Time series and index numbers", "tools": ["time-series", "index-numbers"] }
   ],
   "tools": {
-    "matrices": { "title": "Matrix calculator", "text": "Addition, subtraction and multiplication with every entry worked out, the transpose, the determinant by expansion, the adjoint from the cofactors, and the inverse in exact fractions, checked by A × A⁻¹ = I." },
+    "matrices": { "title": "Matrix calculator", "text": "Addition, subtraction and multiplication with every entry worked out, the transpose, the determinant by expansion, the adjoint from the cofactors, and the inverse in exact fractions, checked by A × A⁻¹ = I." },
     "cramer": { "title": "Cramer's rule", "text": "Solves two or three simultaneous equations: Δ and each Δx, Δy, Δz written out, then x = Δx / Δ and so on. Says when Δ = 0 and the rule cannot be used." },
     "percentages": { "title": "Percentages, ratios, profit and loss", "text": "Percentages and percentage change, successive changes, profit and loss on cost price, discounts and marked price, dividing an amount in a ratio, and proportions." },
     "interest": { "title": "Simple and compound interest", "text": "Simple and compound interest with yearly, half-yearly, quarterly or monthly compounding. Finds the interest, the amount, the principal, the rate or the time, with a year-by-year table." },

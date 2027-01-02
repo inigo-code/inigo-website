@@ -68,7 +68,7 @@ description: "CV of J. Inigo Papu Vinodhan, Assistant Professor of Business Admi
 
   <div class="cv-layout">
     <nav class="cv-nav" aria-label="CV sections">
-      <ol>
+      <ol class="fade-x">
         {% for s in sections %}<li><a href="#{{ s[0] }}">{{ s[1] }}</a></li>{% endfor %}
       </ol>
       {% if site.cvPdf %}<a class="cv-nav-pdf" href="{{ site.cvPdf }}" download>Download PDF ↓</a>{% endif %}
@@ -80,7 +80,7 @@ description: "CV of J. Inigo Papu Vinodhan, Assistant Professor of Business Admi
         <p class="cv-hint">Select a bar for the details.</p>
         {% set span = cv.career.to - cv.career.from + 1 %}
         <div class="career">
-          <div class="career-scroll" tabindex="0" role="group" aria-label="Career timeline, {{ cv.career.from }} to {{ cv.career.to }}">
+          <div class="career-scroll fade-x" tabindex="0" role="group" aria-label="Career timeline, {{ cv.career.from }} to {{ cv.career.to }}">
             <div class="career-chart" style="--cols: {{ span }}">
               <div class="career-years" aria-hidden="true">
                 {% for y in range(cv.career.from, cv.career.to + 1) %}<span>{{ y }}</span>{% endfor %}
@@ -235,6 +235,12 @@ description: "CV of J. Inigo Papu Vinodhan, Assistant Professor of Business Admi
       b.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") pick(b); });
     });
 
+    // The sideways strips show which end has more. Browsers without scroll() timelines get it from here.
+    if (!CSS.supports("animation-timeline", "scroll()")) for (const el of document.querySelectorAll(".fade-x")) {
+      const mark = () => { el.classList.toggle("more-start", el.scrollLeft > 1); el.classList.toggle("more-end", el.scrollLeft < el.scrollWidth - el.clientWidth - 1); };
+      el.addEventListener("scroll", mark, { passive: true }); new ResizeObserver(mark).observe(el);
+    }
+
     // Copy a citation.
     const status = document.getElementById("copy-status");
     document.querySelectorAll(".copy-cite").forEach((btn) => {
@@ -275,7 +281,7 @@ description: "CV of J. Inigo Papu Vinodhan, Assistant Professor of Business Admi
           a.setAttribute("aria-current", "true");
           // On a phone the links sit in one sideways-scrolling row: slide that row only. scrollIntoView would also
           // nudge the page and cut short the reader's own scrolling, which shows as a jitter.
-          const row = a.closest(".cv-nav");
+          const row = a.closest(".cv-nav ol");
           if (row && row.scrollWidth > row.clientWidth) {
             const left = a.offsetLeft - (row.clientWidth - a.offsetWidth) / 2;
             row.scrollTo({ left: Math.max(0, left), behavior: "smooth" });

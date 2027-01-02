@@ -257,11 +257,19 @@
     }
 
     // Back to top: shows only once the reader is a screen and a half down, so short pages never get it.
+    // On a phone it also waits until they scroll back up, so it never sits on what they are reading.
     (() => {
       const btn = document.querySelector(".to-top"), mark = document.querySelector(".top-mark");
       if (!btn || !mark || !("IntersectionObserver" in window)) return;
       btn.hidden = false;
       new IntersectionObserver(([en]) => btn.classList.toggle("show", !en.isIntersecting)).observe(mark);
+      let last = scrollY;
+      addEventListener("scroll", () => {
+        const y = scrollY, d = y - last;
+        if (Math.abs(d) < 12) return;
+        last = y;
+        btn.classList.toggle("up", d < 0 && y + innerHeight < document.documentElement.scrollHeight - 40);
+      }, { passive: true });
       btn.addEventListener("click", (e) => {
         e.preventDefault();
         scrollTo({ top: 0, behavior: calm.matches ? "auto" : "smooth" });

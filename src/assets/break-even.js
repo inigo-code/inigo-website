@@ -49,7 +49,7 @@ if (typeof document !== "undefined") for (const box of document.querySelectorAll
   let said = 0;
   const show = (v = read(), quiet) => {
     const r = breakEven(v);
-    chart.innerHTML = draw(v, Math.round(chart.clientWidth), Math.round(chart.clientHeight));
+    if (chart.clientWidth) chart.innerHTML = draw(v, Math.round(chart.clientWidth), Math.round(chart.clientHeight)); // until it has a size, the observer below waits
     box.querySelector("[data-bep]").textContent = r.units === Infinity ? "Never" : r.units.toLocaleString("en-IN");
     box.querySelector(".be-unit").textContent = r.units === Infinity ? "breaks even at this price" : "bags a month to break even";
     box.querySelector("[data-line]").textContent = words(v, r);

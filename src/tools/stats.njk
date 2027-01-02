@@ -3,7 +3,7 @@ layout: layouts/base.njk
 title: "Stats Lab"
 seoTitle: "Stats Lab: free Business Mathematics and Statistics tools, step by step"
 permalink: /tools/stats/
-description: "Free tools for B.B.A. Business Mathematics and Statistics: matrices and Cramer's rule, interest, percentages, probability, mean, median, mode and standard deviation, correlation, regression, time series and index numbers, each worked step by step."
+description: "Free Business Mathematics and Statistics tools for B.B.A. students, from matrices and interest to averages, correlation and index numbers, step by step."
 keywords: ["business mathematics", "business statistics", "matrix calculator", "standard deviation", "correlation", "regression", "index numbers"]
 pageCss: /assets/or-lab/or-lab.css
 ---
@@ -23,6 +23,7 @@ pageCss: /assets/or-lab/or-lab.css
       <ul class="lab-tools">
         {% for slug in u.tools %}{% set t = statlab.tools[slug] %}
         <li>
+          {% include "tool-picture.njk" %}
           <h3><a href="/tools/{{ slug }}/">{{ t.title }}</a></h3>
           <p>{{ t.text }}</p>
         </li>

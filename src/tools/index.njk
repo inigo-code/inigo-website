@@ -3,7 +3,7 @@ layout: layouts/base.njk
 title: "Labs"
 seoTitle: "Labs: free step-by-step tools for Operations Research and Business Statistics"
 permalink: /tools/
-description: "Two free labs for B.B.A. students. OR Lab for Operations Research, and Stats Lab for Business Mathematics and Statistics. Enter a problem from your textbook and each tool works it out step by step."
+description: "Two free labs for B.B.A. students: OR Lab and Stats Lab. Enter a problem from your textbook and each tool works it out step by step."
 keywords: ["operations research calculator", "business statistics calculator", "LPP solver", "transportation problem", "matrix calculator", "correlation", "regression"]
 pageCss: /assets/or-lab/or-lab.css
 ---
@@ -35,7 +35,7 @@ pageCss: /assets/or-lab/or-lab.css
       <div>
         <ul class="tool-list">
           {% for u in lab.d.units %}{% for slug in u.tools %}
-          <li><a href="/tools/{{ slug }}/"><span class="tool-unit">Unit {{ u.no }}</span><span class="tool-name">{{ lab.d.tools[slug].title }}</span></a></li>
+          <li><a href="/tools/{{ slug }}/">{% include "tool-picture.njk" %}<span class="tool-unit">Unit {{ u.no }}</span><span class="tool-name">{{ lab.d.tools[slug].title }}</span></a></li>
           {% endfor %}{% endfor %}
         </ul>
         <p class="tools-more"><a href="{{ lab.href }}">{{ lab.d.name }}: what each tool does</a></p>

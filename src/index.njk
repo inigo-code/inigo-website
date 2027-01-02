@@ -83,7 +83,7 @@ layout: layouts/base.njk
     </a></li>
     {% set v = site.roles[2] %}
     <li class="bento-serve"><a href="{{ v.href }}">
-      <img src="/assets/community/tree-plantation-2025.webp" alt="" loading="lazy">
+      <img src="/assets/community/tree-plantation-2025.webp" alt="" width="1067" height="600" loading="lazy">
       <span class="bento-word">{{ v.word }}</span>
       <span class="bento-text">{{ v.text }}</span>
       <span class="bento-cta">{{ v.cta }} <span aria-hidden="true">→</span></span>
@@ -206,7 +206,13 @@ layout: layouts/base.njk
       <h3 class="newest-label">Newest notes</h3>
       <ul>
         {% for n in collections.resources | limit(3) %}{% set c = n.data.course | course(cv.teaching) %}
-          <li><a href="{{ n.url }}"><span class="nn-course">{{ c.title }}</span><span class="nn-title">{{ n.data.title }}</span></a></li>
+          <li class="note-card">
+            <div class="note-media">{% set d = n.data %}{% set decor = true %}{% include "media.njk" %}</div>
+            <div class="note-body">
+              <p class="card-meta"><span class="tag">{{ c.title }}</span></p>
+              <h4><a href="{{ n.url }}">{{ n.data.title }}</a></h4>
+            </div>
+          </li>
         {% endfor %}
       </ul>
     </div>

@@ -82,8 +82,8 @@ button.button { cursor: pointer; }
 .pb-index a.is-current { color: var(--ink); border-left-color: var(--ink); }
 .pb-index a.is-current span { color: var(--ink); }
 
-.pb-stage-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
-.pb-stage { background: var(--surface); border-radius: var(--radius); padding: clamp(1.5rem, 3.4vw, 2.75rem); scroll-margin-top: 6rem; }
+.pb-stage-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.pb-stage { overflow-wrap: break-word; background: var(--surface); border-radius: var(--radius); padding: clamp(1.5rem, 3.4vw, 2.75rem); scroll-margin-top: 6rem; }
 .pb-stage-n { font: 600 .9rem/1.3 var(--font-text); color: var(--muted); }
 .pb-stage h3 { margin-top: .4rem; font-size: clamp(1.75rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -0.02em; }
 .pb-goal { margin-top: .9rem; font: 500 clamp(1.15rem, 1.7vw, 1.35rem)/1.45 var(--font-news); max-width: 40rem; }
@@ -153,6 +153,9 @@ button.button { cursor: pointer; }
 }
 @media (max-width: 720px) {
   .pb-steps, .pb-rule-grid, .pb-trap-list, .pb-word-grid { grid-template-columns: minmax(0, 1fr); }
+  .pb-steps { gap: .6rem; }
+  .pb-steps li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .3rem 1rem; align-items: center; padding: 1.2rem; }
+  .pb-steps p { grid-column: 2; }
   .pb-rows li { grid-template-columns: minmax(0, 1fr); gap: .45rem; }
   .pb-prompt { grid-template-columns: minmax(0, 1fr); }
   .pb-prompt .pb-copy { justify-self: start; }

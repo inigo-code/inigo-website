@@ -2,7 +2,7 @@
 // Markup: <div class="list-tools" data-list-filter data-items="…" data-param="area" data-noun="note,notes">
 //   with .chip[data-value] buttons and an input[type=search]; a [data-filter-count] line and a
 //   [data-filter-empty] block with a button that clears everything. Each card has data-value and data-search.
-const fold = (s) => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const fold = (s) => s.normalize("NFKD").replace(/[̀-ͯ'’]/g, "").toLowerCase();
 
 for (const box of document.querySelectorAll("[data-list-filter]")) {
   const items = [...document.querySelectorAll(box.dataset.items)];

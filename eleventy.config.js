@@ -206,6 +206,14 @@ export default function (eleventyConfig) {
     return content.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
   });
 
+  // Apostrophes typed straight in the data and templates are set curly (Joseph’s), as Markdown already does.
+  // Only words between tags change: attributes, scripts, styles and code stay as written.
+  eleventyConfig.addTransform("apostrophes", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html")) return content;
+    return content.replace(/<(script|style|code|pre|textarea)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->|<[^>]*>|[^<]+/g, (part, raw) =>
+      raw || part[0] === "<" ? part : part.replace(/(?<=[\p{L}\p{N}.])(?:'|&#39;)(?=\p{L})/gu, "’"));
+  });
+
   return {
     dir: { input: "src", output: "_site" },
     markdownTemplateEngine: "njk",

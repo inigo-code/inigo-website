@@ -219,9 +219,17 @@
 .lab-unit-head .unit-no { display: block; font: 800 2.5rem/1 var(--font-display); letter-spacing: -0.02em; }
 .lab-unit-head .unit-name { display: block; font: 600 1rem/1.4 var(--font-text); letter-spacing: 0; color: var(--muted); margin-top: .35rem; }
 .lab-tools { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: .9rem; }
-.lab-tools li { position: relative; background: var(--surface); border-radius: var(--radius-sm); padding: 1.15rem 1.25rem 1.3rem; display: grid; gap: .45rem; align-content: start; border: 2px solid transparent; transition: border-color .2s var(--ease), transform .2s var(--ease); }
+.lab-tools li { position: relative; background: var(--surface); border-radius: 20px; padding: .6rem .6rem 1.3rem; display: grid; gap: .45rem; align-content: start; border: 2px solid transparent; transition: border-color .2s var(--ease), transform .2s var(--ease); }
 .lab-tools li:hover { border-color: var(--ink); transform: translateY(-2px); }
+.lab-tools li > :not(.tool-pic) { margin-inline: .65rem; }
+.lab-tools .tool-pic { height: 8.5rem; padding-block: .7rem; margin-bottom: .5rem; border-radius: 13px; }
 .lab-tools h3 { font-size: 1.2rem; }
+@media (min-width: 721px) { /* a unit with one tool: the drawing beside its words */
+  .lab-tools li:only-child { grid-column: 1 / -1; grid-template: "pic name" auto "pic text" 1fr / minmax(0, 1fr) minmax(0, 1fr); column-gap: .9rem; padding-block: .6rem; }
+  .lab-tools li:only-child .tool-pic { grid-area: pic; margin: 0; height: 100%; min-height: 9.5rem; }
+  .lab-tools li:only-child h3 { margin-top: .65rem; }
+  .lab-tools li:only-child p { margin-bottom: .65rem; }
+}
 .lab-tools h3 a { text-decoration: none; }
 .lab-tools h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .lab-tools p { color: var(--muted); font-size: .95rem; }
@@ -238,11 +246,14 @@
 .lab-hub-head p { color: var(--muted); font-weight: 600; line-height: 1.4; }
 .lab-hub-count { font-size: .875rem; }
 .lab-hub-notes { margin-top: .75rem; color: var(--muted); }
-@media (min-width: 721px) { .lab-unit .tool-list { border-top: 0; margin-top: -.85rem; } } /* side by side, the row's own rule is the top line */
 .lab-crumb { margin-bottom: 1.25rem; }
 .lab-crumb a { color: var(--brand-ink); font-weight: 600; }
 @media (max-width: 720px) {
   .lab-unit { grid-template-columns: minmax(0, 1fr); }
+  .lab-tools li { grid-template: "pic name" auto "text text" auto / 6.5rem minmax(0, 1fr); gap: .7rem .9rem; align-items: center; padding-bottom: 1.1rem; }
+  .lab-tools li > .tool-pic { grid-area: pic; height: auto; aspect-ratio: 5 / 3; padding: 0; margin: 0; }
+  .lab-tools li > h3 { grid-area: name; margin: 0; text-wrap: wrap; }
+  .lab-tools li > p { grid-area: text; }
   .lab-field.w-s, .lab-field.w-m { width: calc(50% - .75rem); }
   .lab-actions .button { flex: 1 1 auto; }
 }
